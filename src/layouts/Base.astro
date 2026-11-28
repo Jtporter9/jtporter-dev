@@ -24,7 +24,8 @@ const path = Astro.url.pathname;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#0e1320" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,7 +40,7 @@ const path = Astro.url.pathname;
     {!home && (
       <header class="site-top">
         <div class="wrap top-inner">
-          <a class="brand" href="/">JT Porter</a>
+          <a class="brand" href="/"><span class="mark" aria-hidden="true">&lt;JT<span>/</span>&gt;</span>JT Porter</a>
           <nav aria-label="Primary">
             <a href="/#now">TimeShareWare</a>
             <a href="/#experience">Experience</a>
@@ -90,7 +91,9 @@ const path = Astro.url.pathname;
 
   .site-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; }
-  .brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 0.7rem; }
+  .brand .mark { font-family: var(--mono); font-size: 0.95rem; letter-spacing: -0.02em; color: var(--fg); }
+  .brand .mark span { color: var(--accent); }
   .site-top nav { display: flex; gap: 1.25rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
   .site-top nav a { color: var(--muted); }
   .site-top nav a:hover, .site-top nav a[aria-current='page'] { color: var(--fg); }

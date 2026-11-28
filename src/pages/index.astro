@@ -6,8 +6,11 @@ import '../styles/home.css';
 ---
 
 <Base home>
+<script is:inline>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('intro-on');</script>
+<div class="intro" id="intro" aria-hidden="true"><span class="logo">&lt;JT<span>/</span>&gt;</span></div>
 <div class="shell">
   <header class="id">
+    <a class="logo" id="logo" href="/" aria-label="JT Porter, home">&lt;JT<span>/</span>&gt;</a>
     <figure class="portrait" id="portrait" tabindex="0" role="img" aria-label="JT Porter leaning against a cinderblock wall, smiling, in a white tee and jeans. Drag to move; it snaps to the grid. Arrow keys move it, Escape puts it back."><Image src={portrait} alt="" widths={[240, 480]} sizes="10rem" loading="eager" draggable="false" /></figure>
     <p class="drag-hint" id="drag-hint" data-i18n="hint_photo">Drag me. I snap to the grid.</p>
     <h1>JT Porter</h1>
