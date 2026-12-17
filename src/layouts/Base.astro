@@ -43,6 +43,7 @@ const path = Astro.url.pathname;
           <a class="brand" href="/"><span class="mark" aria-hidden="true">&lt;JT<span>/</span>&gt;</span>JT Porter</a>
           <nav aria-label="Primary">
             <a href="/#now">TimeShareWare</a>
+            <a href="/#ai">AI work</a>
             <a href="/#experience">Experience</a>
             <a href="/resume" aria-current={path.startsWith('/resume') ? 'page' : undefined}>Resume</a>
           </nav>
@@ -97,7 +98,8 @@ const path = Astro.url.pathname;
   .site-top nav { display: flex; gap: 1.25rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
   .site-top nav a { color: var(--muted); }
   .site-top nav a:hover, .site-top nav a[aria-current='page'] { color: var(--fg); }
-  @media (max-width: 520px) { .site-top nav a:first-child { display: none; } }
+  .brand, .site-top nav a { white-space: nowrap; }
+  @media (max-width: 520px) { .site-top nav a:first-child, .site-top nav a:nth-child(3) { display: none; } }
 
   .site-footer { border-top: 1px solid var(--line); margin-top: 6rem; padding-block: 2rem; font-size: 0.9rem; color: var(--muted); }
   .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
