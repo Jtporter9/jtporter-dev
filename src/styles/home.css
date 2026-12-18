@@ -161,4 +161,5 @@ html { scroll-behavior: smooth; }
 .feature h3.also-head { margin-top: 2.5rem; }
 .built a { border-bottom: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); }
 .building { color: var(--muted); font-size: 0.95rem; margin: 1.75rem 0 0; max-width: 34rem; }
+.building + .building { margin-top: 1rem; }
 .building .chip { margin-right: 0.5rem; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }

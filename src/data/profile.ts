@@ -14,7 +14,7 @@ export const profile = {
     'Senior full-stack engineer, frontend-leaning, with 10 years building React and TypeScript products. ' +
     'Since November 2026 I’ve built and run AI systems full time: ' +
     'a voice agent on a live phone line, a self-hosted team of Hermes agents with 230+ merged pull requests, ' +
-    'shared agent memory over MCP, and a tuned local model. Former lead of a 7-person team. Fluent Spanish.',
+    'self-hosted MCP servers for agent memory and tools, and a tuned local model. Former lead of a 7-person team. Fluent Spanish.',
   openTo:
     'Product, full-stack, and forward-deployed engineering roles at companies building AI. ' +
     'Also senior frontend and engineering lead roles. Remote preferred.',
@@ -46,6 +46,7 @@ export const experience: Job[] = [
       'Chose Pip’s model and voice by measurement: a 7-model bake-off over 17 call scenarios (Haiku at ~97% accuracy for about 1/20 of Sonnet’s cost per call) and a 5-provider test of time to first audio.',
       'Run a self-hosted team of Hermes agents (planner, builder, QA) that ships pixelpeaklabs.dev through GitHub: 230+ merged pull requests, a rule-based gate that routes risky changes to me, and models routed by job to control cost.',
       'Open-sourced the memory my agents share (agent-memory-stack): a self-hosted MCP server with a nightly job that proposes edits as pull requests, 15-minute git snapshots, and a secret scan before every commit.',
+      'Built and open-sourced mcp-toolbox, a Python MCP server that gives Claude and my agents research tools on web and phone.',
       'Tuned a local model with llama.cpp on an 8 GB GPU from 13.8 to 19.4 tokens/sec (+41%) with quality gates held.',
     ],
     caseStudy: '/work/agent-team',
@@ -60,8 +61,7 @@ export const experience: Job[] = [
     highlights: [
       'Rebuilt the Room Matrix in about 2 months, cutting load times from 30–90 seconds to 1–10 seconds with a faster data API and lazy loading, across hundreds of resorts and thousands of rooms.',
       'Added drag-and-drop for reservations, dates, and room blocks, and built key booking-flow screens.',
-      'Go-to UI engineer for the modernized design; reviewed code and ran releases for a ~7-person UI team.',
-      'Early adopter of Claude Code; taught the UI team Claude Skills and helped set up its shared AI context.',
+      'Go-to UI engineer for the modernized design; ran releases for a ~7-person UI team and taught it Claude Code and Skills.',
     ],
     caseStudy: '/work/room-matrix',
   },
@@ -100,7 +100,6 @@ export const experience: Job[] = [
     blurb: 'Prescription price-comparison tool, later acquired by GoodRx.',
     highlights: [
       'Helped migrate the frontend from Angular to React/Redux and raised unit-test coverage by 40%.',
-      'Assisted the backend migration from .NET to Java/Spring.',
     ],
     caseStudy: '/work/rx-saver',
   },
@@ -127,9 +126,8 @@ export const projects = [
     detail: 'Self-hosted shared memory for AI agents over MCP.',
   },
   {
-    name: 'mcp-toolbox',
-    url: 'https://github.com/Jtporter9/mcp-toolbox',
-    detail: 'Python MCP server with research tools for agents.',
+    name: 'Physician knowledge model (in progress)',
+    detail: 'Fine-tuning plan and eval design for a local model on a doctor’s published work.',
   },
 ];
 
@@ -165,6 +163,7 @@ export const now = {
     'Running Pixel Peak Labs, where a team of Hermes agents plans, builds, and reviews the work and I approve what ships.',
     'Getting Pip, my voice AI receptionist, in front of local businesses.',
     'Building Wrenchbook, a service-manual assistant that cites the exact page. The eval set came first: a 44-page test manual generated from 159 facts, with 30 questions tied to them.',
+    'Planning a local model trained on a local doctor’s published material: retrieval for cited facts plus fine-tuning on my 8 GB GPU. I’m waiting on his answers before the first training run.',
     'Planning an offline in-car voice assistant that runs on a small local model.',
     'Away from the keyboard: travel and action sports.',
   ],

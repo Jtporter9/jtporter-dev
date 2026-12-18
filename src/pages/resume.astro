@@ -41,7 +41,7 @@ import { profile, experience, skills, education, projects } from '../data/profil
     <section>
       <h2>Projects</h2>
       {projects.map((pr) => (
-        <p class="project"><strong>{pr.name}</strong> · <a href={pr.url}>{pr.url.replace('https://', '')}</a> · {pr.detail}</p>
+        <p class="project"><strong>{pr.name}</strong>{pr.url && <> · <a href={pr.url}>{pr.url.replace('https://', '')}</a></>} · {pr.detail}</p>
       ))}
     </section>
 
