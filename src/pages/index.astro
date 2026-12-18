@@ -16,9 +16,10 @@ import '../styles/home.css';
     <h1>JT Porter</h1>
     <p class="role" data-i18n="role">Senior Software Engineer</p>
     <p class="open"><span class="dot" aria-hidden="true"></span><span data-i18n="open">Open to work · Remote preferred</span></p>
-    <p class="pitch" data-i18n="pitch">I build interfaces people can grab, drag, and rely on, for resorts, families, and patients.</p>
+    <p class="pitch" data-i18n="pitch">Ten years of product UI people can grab, drag, and rely on. Now building AI agents, voice AI, and the tools around them.</p>
     <ul class="nav">
       <li><a href="#about" data-i18n="nav_about">About</a></li>
+      <li><a href="#ai" data-i18n="nav_ai">AI work</a></li>
       <li><a href="#now" data-i18n="nav_now">TimeShareWare</a></li>
       <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
       <li><a href="#work" data-i18n="nav_work">Projects</a></li>
@@ -40,14 +41,43 @@ import '../styles/home.css';
   <main class="story" id="main">
     <section id="about" class="about">
       <h2 class="label" data-i18n="nav_about">About</h2>
-        <p data-i18n="about1">For the last four years I was a senior engineer at <strong>TimeShareWare</strong>, where I rebuilt the <strong>Room Matrix</strong>, the drag-and-drop board resort companies like Vidanta and Hyatt use to manage thousands of rooms, and cut its load time from as long as 90 seconds to 10 or less. It’s the kind of UI I love: dense, fast, and hard to get right.</p>
-        <p data-i18n="about2">Before that I led a team of seven at <strong>Readeo</strong> to ship a family reading app, and I was one of the first five employees at <strong>LowestMed</strong>, which grew 7x and was acquired by RetailMeNot.</p>
-        <p data-i18n="about3">I work mostly in React and TypeScript, lean on Claude Code every day, and am happy to pair on a problem in English or Spanish. I’ve also spent years building WordPress themes in PHP and hosting and managing the sites they run on. I’m looking for a long-term team where I can stay hands-on and help shape the architecture and design decisions that make a product better.</p>
+        <p data-i18n="about_ai">Since November I’ve been building AI systems full time at my own studio, <strong>Pixel Peak Labs</strong>: a voice receptionist that answers a real phone line, a team of <strong>Hermes agents</strong> that plans, builds, and reviews code through GitHub, and the memory and MCP tools they share. I test before I choose. Seven models and five voices went through bake-offs before Pip got its brain and its voice.</p>
+        <p data-i18n="about1">Before that I spent four years as a senior engineer at <strong>TimeShareWare</strong>, where I rebuilt the <strong>Room Matrix</strong>, the drag-and-drop board resort companies like Vidanta and Hyatt use to manage thousands of rooms, and cut its load time from as long as 90 seconds to 10 or less. It’s the kind of UI I love: dense, fast, and hard to get right.</p>
+        <p data-i18n="about2">Earlier I led a team of seven at <strong>Readeo</strong> to ship a family reading app, and I was one of the first five employees at <strong>LowestMed</strong>, which grew 7x and was acquired by RetailMeNot.</p>
+        <p data-i18n="about3">I work mostly in React and TypeScript, lean on Claude Code every day, and am happy to pair on a problem in English or Spanish. I’ve also spent years building WordPress themes in PHP and hosting and managing the sites they run on. I’m looking for a long-term team, ideally one building AI products or tools, where I can stay hands-on and help shape the architecture and design decisions that make a product better.</p>
+    </section>
+
+    <section id="ai" class="feature">
+      <h2 class="label" data-i18n="nav_ai">AI work</h2>
+      <p class="feature-meta" data-i18n="ai_meta">Now · Pixel Peak Labs · Nov 2026 — Today</p>
+      <h2 class="big" data-i18n="ai_title">Two months of building with agents, voice, and local models</h2>
+      <p class="lede" data-i18n="ai_lede">After TimeShareWare I started my own studio and went all in on AI engineering. Everything here is running today: a voice agent on a real phone number, a team of agents that ships my studio’s site, a memory they all share, and a local model tuned on a gaming PC.</p>
+
+      <dl class="stats">
+        <div><dt data-i18n="as1">Pull requests merged by my agents</dt><dd>230+</dd></div>
+        <div><dt data-i18n="as2">Models tested to pick Pip’s brain</dt><dd>7</dd></div>
+        <div><dt data-i18n="as3">Local model speed on an 8 GB GPU</dt><dd>+41%</dd></div>
+      </dl>
+
+      <ul class="projects ai-projects">
+        <li><a href="/work/pip"><span class="stat" data-i18n="p_pip_s">Live</span><h3 data-i18n="p_pip">Pip, a voice AI receptionist</h3><p data-i18n="p_pip_d">Answers a real phone line and books appointments. Built on Pipecat with Claude Haiku, chosen after a 7-model bake-off.</p><span class="more" data-i18n="more">Read the story →</span></a></li>
+        <li><a href="/work/agent-team"><span class="stat">230+</span><h3 data-i18n="p_team">A team of agents that ships real code</h3><p data-i18n="p_team_d">Pull requests merged by three self-hosted Hermes agents that plan, build, and review through GitHub. I approve what ships.</p><span class="more" data-i18n="more">Read the story →</span></a></li>
+        <li><a href="/work/shared-memory"><span class="stat">MIT</span><h3 data-i18n="p_mem">One memory for every agent</h3><p data-i18n="p_mem_d">A self-hosted MCP memory that Claude, Hermes, and other agents all read and write. Open source, with a nightly clean-up job.</p><span class="more" data-i18n="more">Read the story →</span></a></li>
+        <li><a href="/work/local-model"><span class="stat">+41%</span><h3 data-i18n="p_loc">Tuning a local model on an 8 GB GPU</h3><p data-i18n="p_loc_d">Decode speed gained with llama.cpp while holding quality gates, then connected to my agents.</p><span class="more" data-i18n="more">Read the story →</span></a></li>
+      </ul>
+
+      <h3 class="sub also-head" data-i18n="also_title">Also on GitHub</h3>
+      <ul class="built">
+        <li><span data-i18n="al1"><strong><a href="https://github.com/Jtporter9/mcp-toolbox">mcp-toolbox</a>.</strong> A Python MCP server that gives my agents research tools, with a gateway for private backends.</span></li>
+        <li><span data-i18n="al2"><strong><a href="https://github.com/Jtporter9/carthing-homelab-status">carthing-homelab-status</a>.</strong> A discontinued Spotify Car Thing turned into a status panel for my home servers.</span></li>
+        <li><span data-i18n="al3"><strong><a href="https://github.com/Jtporter9/pixel-android-tv-launcher">pixel-android-tv-launcher</a>.</strong> A 20 KB dot-matrix home screen for Android TV, in plain Java with no libraries.</span></li>
+      </ul>
+      <p class="building" data-i18n="ai_next"><span class="chip">In progress</span> Wrenchbook, a service-manual assistant that cites the exact page. I built the eval set first: a 44-page test manual generated from 159 facts, with 30 questions tied to them.</p>
     </section>
 
     <section id="now" class="feature">
       <h2 class="label" data-i18n="nav_now">TimeShareWare</h2>
-      <p class="feature-meta" data-i18n="tsw_meta">Most recent · Senior Software Engineer · 2022 — 2026</p>
+      <p class="feature-meta" data-i18n="tsw_meta">Senior Software Engineer · 2022 — 2026</p>
       <h2 class="big" data-i18n="tsw_title">Building the tools resorts run on</h2>
       <p class="lede" data-i18n="tsw_lede">TimeShareWare makes the platform that 7–10 resort companies, including Vidanta and Hyatt, use to run hundreds of resorts. On a UI team of about seven, I built in React, Redux, and TypeScript on a C# / .NET backend, reviewed code, ran releases, and was the go-to engineer for design and styling.</p>
 
@@ -90,6 +120,14 @@ import '../styles/home.css';
       <h2 class="label" data-i18n="nav_exp">Experience</h2>
       <ol class="jobs">
         <li class="job current">
+          <div class="when" data-i18n="d_ppl">2026 — Today</div>
+          <div>
+            <h3>Founder &amp; AI Engineer <span>· Pixel Peak Labs</span></h3>
+            <p data-i18n="j_ppl">Built Pip, a voice AI receptionist on a live phone line, and run a self-hosted team of Hermes agents that has merged 230+ pull requests. Open-sourced the shared memory they use.</p>
+            <ul class="tags"><li>Hermes Agent</li><li>Claude</li><li>MCP</li><li>Pipecat</li><li>Python</li><li>TypeScript</li></ul>
+          </div>
+        </li>
+        <li class="job">
           <div class="when">2022 — 2026</div>
           <div>
             <h3>Senior Software Engineer <span>· TimeShareWare</span></h3>
@@ -148,7 +186,7 @@ import '../styles/home.css';
       <h2 class="label" data-i18n="nav_contact">Contact</h2>
       <p class="feature-meta"><span data-i18n="open">Open to work · Remote preferred</span></p>
       <h2 class="big" data-i18n="ct_title">Let’s build something together</h2>
-      <p class="lede" data-i18n="ct_body">I’m looking for senior frontend, full-stack, AI software engineering, or engineering lead roles, ideally remote, with a team I can grow with for the long haul. The fastest way to reach me is email or LinkedIn.</p>
+      <p class="lede" data-i18n="ct_body">I’m looking for product, full-stack, or forward-deployed engineering roles at companies building AI: models, agents, and the tools around them. Senior frontend and engineering lead roles are welcome too. Ideally remote, with a team I can grow with for the long haul. The fastest way to reach me is email or LinkedIn.</p>
       <p class="ct-links">
         <a class="btn" href="mailto:jtporter9@gmail.com">jtporter9@gmail.com</a>
         <a class="btn ghost" href="https://linkedin.com/in/jtporter9">LinkedIn</a>

@@ -9,13 +9,15 @@ export const profile = {
   phone: '(801) 623-7839',
   github: 'https://github.com/jtporter9',
   linkedin: 'https://linkedin.com/in/jtporter9',
-  tagline: 'I build software that makes a difference — and help teams ship it.',
+  tagline: 'Ten years of product UI people rely on. Now building AI agents, voice AI, and the tools around them.',
   summary:
-    'Senior frontend-focused full-stack engineer with 10 years building React and TypeScript products at ' +
-    'startups, a Fortune 250, and enterprise SaaS. Most recently rebuilt TimeShareWare’s Room Matrix, cutting ' +
-    'load times from 30–90s to 1–10s for resort companies like Vidanta and Hyatt. Former lead of a ' +
-    '7-person team, early AI-assisted development adopter, fluent in Spanish.',
-  openTo: 'Senior Frontend, Full-Stack, AI Software Engineer, and Engineering Lead roles. Remote preferred.',
+    'Senior full-stack engineer, frontend-leaning, with 10 years building React and TypeScript products. ' +
+    'Since November 2026 I’ve built and run AI systems full time: ' +
+    'a voice agent on a live phone line, a self-hosted team of Hermes agents with 230+ merged pull requests, ' +
+    'shared agent memory over MCP, and a tuned local model. Former lead of a 7-person team. Fluent Spanish.',
+  openTo:
+    'Product, full-stack, and forward-deployed engineering roles at companies building AI. ' +
+    'Also senior frontend and engineering lead roles. Remote preferred.',
 };
 
 export type Job = {
@@ -32,6 +34,23 @@ export type Job = {
 
 export const experience: Job[] = [
   {
+    company: 'Pixel Peak Labs',
+    url: 'https://pixelpeaklabs.dev',
+    location: 'Vineyard, UT · Remote',
+    title: 'Founder & AI Engineer',
+    start: 'Nov 2026',
+    end: 'Present',
+    blurb: 'My own software studio, built AI-first: voice agents, agent teams, and the tools they share.',
+    highlights: [
+      'Built Pip, a voice AI receptionist that answers a live phone line and books appointments: a Pipecat pipeline (Twilio, Deepgram, Claude Haiku, Speechify) with booking tools, per-business profiles, call caps, and 177 tests.',
+      'Chose Pip’s model and voice by measurement: a 7-model bake-off over 17 call scenarios (Haiku at ~97% accuracy for about 1/20 of Sonnet’s cost per call) and a 5-provider test of time to first audio.',
+      'Run a self-hosted team of Hermes agents (planner, builder, QA) that ships pixelpeaklabs.dev through GitHub: 230+ merged pull requests, a rule-based gate that routes risky changes to me, and models routed by job to control cost.',
+      'Open-sourced the memory my agents share (agent-memory-stack): a self-hosted MCP server with a nightly job that proposes edits as pull requests, 15-minute git snapshots, and a secret scan before every commit.',
+      'Tuned a local model with llama.cpp on an 8 GB GPU from 13.8 to 19.4 tokens/sec (+41%) with quality gates held.',
+    ],
+    caseStudy: '/work/agent-team',
+  },
+  {
     company: 'TimeShareWare',
     location: 'Kaysville, UT',
     title: 'Senior Software Engineer',
@@ -40,11 +59,9 @@ export const experience: Job[] = [
     blurb: 'Enterprise timeshare and resort management platform used by 7–10 resort companies, including Vidanta and Hyatt, across hundreds of resorts.',
     highlights: [
       'Rebuilt the Room Matrix in about 2 months, cutting load times from 30–90 seconds to 1–10 seconds with a faster data API and lazy loading, across hundreds of resorts and thousands of rooms.',
-      'Added drag-and-drop for assigning reservations, moving dates, and blocking rooms, fixing old assignment bugs.',
-      'Built key booking-flow screens (room search, booking, and paying with usage or points) on top of backend APIs.',
-      'Go-to UI engineer for implementing the modernized design across much of the app.',
+      'Added drag-and-drop for reservations, dates, and room blocks, and built key booking-flow screens.',
+      'Go-to UI engineer for the modernized design; reviewed code and ran releases for a ~7-person UI team.',
       'Early adopter of Claude Code; taught the UI team Claude Skills and helped set up its shared AI context.',
-      'Reviewed code and ran releases for a ~7-person UI team (~15 engineers overall).',
     ],
     caseStudy: '/work/room-matrix',
   },
@@ -71,9 +88,7 @@ export const experience: Job[] = [
     end: 'Dec 2020',
     blurb: 'Fortune 250 investment and retirement company.',
     highlights: [
-      'Built and maintained WordPress themes throughout my time there, and managed the sites across several hosting services.',
-      'Helped build the design library used across the entire company.',
-      'Shipped updates to principal.com and contributed to open-source Drupal 8 plugins.',
+      'Helped build the company-wide design library, shipped updates to principal.com, and built and hosted WordPress themes.',
     ],
   },
   {
@@ -86,7 +101,6 @@ export const experience: Job[] = [
     highlights: [
       'Helped migrate the frontend from Angular to React/Redux and raised unit-test coverage by 40%.',
       'Assisted the backend migration from .NET to Java/Spring.',
-      'Helped maintain and host Rx Saver’s WordPress themes.',
     ],
     caseStudy: '/work/rx-saver',
   },
@@ -99,27 +113,31 @@ export const experience: Job[] = [
     blurb: 'Prescription discount startup, acquired by RetailMeNot in 2018.',
     highlights: [
       'One of five initial employees; helped grow monthly transactions from 7,000 to 50,000+ through the acquisition by RetailMeNot.',
-      'Built search-as-you-type drug lookup across brand and generic names, suggesting matches while users typed.',
-      'Helped transition the product’s frontend from Angular to React.',
-      'Helped build a system that faxed files to pharmacies and doctors, and integrated multiple affiliate APIs.',
+      'Built search-as-you-type drug lookup, and helped build a system that faxed files to pharmacies and doctors.',
     ],
     caseStudy: '/work/lowestmed',
   },
 ];
 
+// Open-source work shown on the resume. The homepage lists its own cards.
 export const projects = [
   {
-    name: 'Haven Wellness',
-    url: 'https://havenwellness.com',
-    detail: 'Side project: helped build the website for a wellness business.',
+    name: 'agent-memory-stack',
+    url: 'https://github.com/Jtporter9/agent-memory-stack',
+    detail: 'Self-hosted shared memory for AI agents over MCP.',
+  },
+  {
+    name: 'mcp-toolbox',
+    url: 'https://github.com/Jtporter9/mcp-toolbox',
+    detail: 'Python MCP server with research tools for agents.',
   },
 ];
 
 export const skills = {
-  Frontend: ['React', 'TypeScript', 'Redux', 'Drag-and-drop UI', 'Performance', 'Design systems', 'CSS / Sass', 'Figma'],
-  Backend: ['C# / .NET', 'Node.js', 'SQL Server / Postgres', 'REST APIs'],
-  'Tools & AI': ['Claude Code & Claude Skills', 'Git', 'CI/CD', 'Docker', 'Azure / AWS', 'Jest'],
-  'Web & CMS': ['WordPress themes', 'PHP', 'Laravel', 'Drupal', 'Website hosting & management'],
+  'AI engineering': ['Hermes Agent', 'Claude API', 'Claude Code', 'MCP servers', 'Pipecat', 'LLM evals', 'llama.cpp'],
+  Frontend: ['React', 'TypeScript', 'Redux', 'Drag-and-drop UI', 'Performance', 'Design systems', 'CSS / Sass'],
+  Backend: ['Node.js', 'Python', 'C# / .NET', 'SQL Server / Postgres', 'REST APIs'],
+  Tools: ['Git', 'CI/CD', 'Docker', 'Linux', 'Cloudflare Workers', 'Azure / AWS', 'Jest', 'WordPress / PHP'],
   Other: ['Team leadership', 'Code review & releases', 'Scrum / Agile', 'Fluent Spanish'],
 };
 
@@ -141,11 +159,13 @@ export const education = [
 ];
 
 export const now = {
-  updated: 'November 2026',
+  updated: 'December 2026',
   items: [
-    'Looking for my next long-term role: senior frontend, full-stack, or AI engineering, ideally remote.',
-    'Want to help shape the architecture and design decisions that make a product better.',
-    'Going deeper on AI-assisted development with Claude Code and Claude Skills.',
+    'Looking for my next long-term role at a company building AI: product, full-stack, or forward-deployed engineering, ideally remote.',
+    'Running Pixel Peak Labs, where a team of Hermes agents plans, builds, and reviews the work and I approve what ships.',
+    'Getting Pip, my voice AI receptionist, in front of local businesses.',
+    'Building Wrenchbook, a service-manual assistant that cites the exact page. The eval set came first: a 44-page test manual generated from 159 facts, with 30 questions tied to them.',
+    'Planning an offline in-car voice assistant that runs on a small local model.',
     'Away from the keyboard: travel and action sports.',
   ],
 };

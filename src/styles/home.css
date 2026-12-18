@@ -156,3 +156,9 @@ html { scroll-behavior: smooth; }
 .btn:hover { color: var(--accent-ink); filter: brightness(1.08); }
 .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
 .btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
+
+/* AI work */
+.feature h3.also-head { margin-top: 2.5rem; }
+.built a { border-bottom: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); }
+.building { color: var(--muted); font-size: 0.95rem; margin: 1.75rem 0 0; max-width: 34rem; }
+.building .chip { margin-right: 0.5rem; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }

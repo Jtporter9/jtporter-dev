@@ -6,7 +6,7 @@ const { frontmatter } = Astro.props;
 
 <Base title={frontmatter.title} description={frontmatter.summary}>
   <article class="wrap case">
-    <a class="back" href="/#work">← All work</a>
+    <a class="back" href={frontmatter.back ?? '/#work'}>← All work</a>
     <p class="eyebrow">{frontmatter.company} · {frontmatter.years}</p>
     <h1>{frontmatter.title}</h1>
     <p class="summary">{frontmatter.summary}</p>
