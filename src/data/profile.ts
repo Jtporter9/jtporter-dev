@@ -44,10 +44,10 @@ export const experience: Job[] = [
     highlights: [
       'Built Pip, a voice AI receptionist that answers a live phone line and books appointments: a Pipecat pipeline (Twilio, Deepgram, Claude Haiku, Speechify) with booking tools, per-business profiles, call caps, and 177 tests.',
       'Chose Pip’s model and voice by measurement: a 7-model bake-off over 17 call scenarios (Haiku at ~97% accuracy for about 1/20 of Sonnet’s cost per call) and a 5-provider test of time to first audio.',
-      'Run a self-hosted team of Hermes agents (planner, builder, QA) that ships pixelpeaklabs.dev through GitHub: 230+ merged pull requests, a rule-based gate that routes risky changes to me, and models routed by job to control cost.',
+      'Run a self-hosted team of Hermes agents (planner, builder, QA) that ships pixelpeaklabs.dev (TypeScript on Cloudflare Workers) through GitHub: 230+ merged pull requests, a rule-based gate for risky changes, and models routed by job.',
       'Open-sourced the memory my agents share (agent-memory-stack): a self-hosted MCP server with a nightly job that proposes edits as pull requests, 15-minute git snapshots, and a secret scan before every commit.',
       'Built and open-sourced mcp-toolbox, a Python MCP server that gives Claude and my agents research tools on web and phone.',
-      'Tuned a local model with llama.cpp on an 8 GB GPU from 13.8 to 19.4 tokens/sec (+41%) with quality gates held.',
+      'Tuned a local model (llama.cpp, OpenAI-compatible API) on an 8 GB GPU from 13.8 to 19.4 tokens/sec with quality gates held.',
     ],
     caseStudy: '/work/agent-team',
   },
@@ -75,7 +75,7 @@ export const experience: Job[] = [
     blurb: 'Video-chat reading app that lets families read children’s books together from anywhere.',
     highlights: [
       'Hired as engineering lead of 7 engineers; reviewed code and ran sprints and planning like a product manager.',
-      'Helped launch the Readeo app on the App Store and Google Play, built with React, Redux, and Node.js.',
+      'Helped launch the Readeo app on iOS and Android with React Native, alongside the React web app, Redux, and Node.js.',
     ],
     caseStudy: '/work/readeo',
   },
@@ -133,7 +133,7 @@ export const projects = [
 
 export const skills = {
   'AI engineering': ['Hermes Agent', 'Claude API', 'Claude Code', 'MCP servers', 'Pipecat', 'LLM evals', 'llama.cpp'],
-  Frontend: ['React', 'TypeScript', 'Redux', 'Drag-and-drop UI', 'Performance', 'Design systems', 'CSS / Sass'],
+  Frontend: ['React', 'React Native', 'TypeScript', 'Redux', 'Performance', 'Design systems', 'CSS / Sass'],
   Backend: ['Node.js', 'Python', 'C# / .NET', 'SQL Server / Postgres', 'REST APIs'],
   Tools: ['Git', 'CI/CD', 'Docker', 'Linux', 'Cloudflare Workers', 'Azure / AWS', 'Jest', 'WordPress / PHP'],
   Other: ['Team leadership', 'Code review & releases', 'Scrum / Agile', 'Fluent Spanish'],

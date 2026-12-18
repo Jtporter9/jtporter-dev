@@ -38,7 +38,7 @@ I also measured why it tops out. Decode is limited by how fast system memory can
 
 ## Putting it to work
 
-The model runs behind an API key on my home network, with a watchdog that stops it before video memory runs out and a desktop switch that frees the GPU for games.
+The model runs behind an API key on my home network, served through an OpenAI-compatible API, with a watchdog that stops it before video memory runs out and a desktop switch that frees the GPU for games.
 
 I connected it to Hermes Agent as a local provider. That taught me what the benchmark didn't: an agent's system prompt and tools need far more context than a chat does, so the server's context window and the agent's compression settings have to be set together.
 
