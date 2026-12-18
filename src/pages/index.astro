@@ -41,7 +41,7 @@ import '../styles/home.css';
   <main class="story" id="main">
     <section id="about" class="about">
       <h2 class="label" data-i18n="nav_about">About</h2>
-        <p data-i18n="about_ai">Since November I’ve been building AI systems full time at my own studio, <strong>Pixel Peak Labs</strong>: a voice receptionist that answers a real phone line, a team of <strong>Hermes agents</strong> that plans, builds, and reviews code through GitHub, and the memory and MCP tools they share. I test before I choose. Seven models and five voices went through bake-offs before Pip got its brain and its voice.</p>
+        <p data-i18n="about_ai">Since November I’ve been building AI systems full time at my own studio, <strong>Pixel Peak Labs</strong>: a voice receptionist that answers a real phone line, a team of <strong>Hermes agents</strong> that plans, builds, and reviews code through GitHub, and the memory and MCP tools I built for them. I test before I choose. Seven models and five voices went through bake-offs before Pip got its brain and its voice.</p>
         <p data-i18n="about1">Before that I spent four years as a senior engineer at <strong>TimeShareWare</strong>, where I rebuilt the <strong>Room Matrix</strong>, the drag-and-drop board resort companies like Vidanta and Hyatt use to manage thousands of rooms, and cut its load time from as long as 90 seconds to 10 or less. It’s the kind of UI I love: dense, fast, and hard to get right.</p>
         <p data-i18n="about2">Earlier I led a team of seven at <strong>Readeo</strong> to ship a family reading app, and I was one of the first five employees at <strong>LowestMed</strong>, which grew 7x and was acquired by RetailMeNot.</p>
         <p data-i18n="about3">I work mostly in React and TypeScript, lean on Claude Code every day, and am happy to pair on a problem in English or Spanish. I’ve also spent years building WordPress themes in PHP and hosting and managing the sites they run on. I’m looking for a long-term team, ideally one building AI products or tools, where I can stay hands-on and help shape the architecture and design decisions that make a product better.</p>
@@ -51,7 +51,7 @@ import '../styles/home.css';
       <h2 class="label" data-i18n="nav_ai">AI work</h2>
       <p class="feature-meta" data-i18n="ai_meta">Now · Pixel Peak Labs · Nov 2026 — Today</p>
       <h2 class="big" data-i18n="ai_title">Two months of building with agents, voice, and local models</h2>
-      <p class="lede" data-i18n="ai_lede">After TimeShareWare I started my own studio and went all in on AI engineering. Everything here is running today: a voice agent on a real phone number, a team of agents that ships my studio’s site, a memory they all share, and a local model tuned on a gaming PC.</p>
+      <p class="lede" data-i18n="ai_lede">After TimeShareWare I started my own studio and went all in on AI engineering. Everything here is running today: a voice agent on a real phone number, a team of agents that ships my studio’s site, the memory and MCP tools they share, and a local model tuned on a gaming PC.</p>
 
       <dl class="stats">
         <div><dt data-i18n="as1">Pull requests merged by my agents</dt><dd>230+</dd></div>
@@ -63,16 +63,17 @@ import '../styles/home.css';
         <li><a href="/work/pip"><span class="stat" data-i18n="p_pip_s">Live</span><h3 data-i18n="p_pip">Pip, a voice AI receptionist</h3><p data-i18n="p_pip_d">Answers a real phone line and books appointments. Built on Pipecat with Claude Haiku, chosen after a 7-model bake-off.</p><span class="more" data-i18n="more">Read the story →</span></a></li>
         <li><a href="/work/agent-team"><span class="stat">230+</span><h3 data-i18n="p_team">A team of agents that ships real code</h3><p data-i18n="p_team_d">Pull requests merged by three self-hosted Hermes agents that plan, build, and review through GitHub. I approve what ships.</p><span class="more" data-i18n="more">Read the story →</span></a></li>
         <li><a href="/work/shared-memory"><span class="stat">MIT</span><h3 data-i18n="p_mem">One memory for every agent</h3><p data-i18n="p_mem_d">A self-hosted MCP memory that Claude, Hermes, and other agents all read and write. Open source, with a nightly clean-up job.</p><span class="more" data-i18n="more">Read the story →</span></a></li>
+        <li><a href="/work/mcp-toolbox"><span class="stat">MCP</span><h3 data-i18n="p_mcp">Building my own MCP tools</h3><p data-i18n="p_mcp_d">A Python MCP server that gives Claude and my agents YouTube, Reddit, and Hacker News tools on web, phone, and terminal, behind a login.</p><span class="more" data-i18n="more">Read the story →</span></a></li>
         <li><a href="/work/local-model"><span class="stat">+41%</span><h3 data-i18n="p_loc">Tuning a local model on an 8 GB GPU</h3><p data-i18n="p_loc_d">Decode speed gained with llama.cpp while holding quality gates, then connected to my agents.</p><span class="more" data-i18n="more">Read the story →</span></a></li>
       </ul>
 
       <h3 class="sub also-head" data-i18n="also_title">Also on GitHub</h3>
       <ul class="built">
-        <li><span data-i18n="al1"><strong><a href="https://github.com/Jtporter9/mcp-toolbox">mcp-toolbox</a>.</strong> A Python MCP server that gives my agents research tools, with a gateway for private backends.</span></li>
         <li><span data-i18n="al2"><strong><a href="https://github.com/Jtporter9/carthing-homelab-status">carthing-homelab-status</a>.</strong> A discontinued Spotify Car Thing turned into a status panel for my home servers.</span></li>
         <li><span data-i18n="al3"><strong><a href="https://github.com/Jtporter9/pixel-android-tv-launcher">pixel-android-tv-launcher</a>.</strong> A 20 KB dot-matrix home screen for Android TV, in plain Java with no libraries.</span></li>
       </ul>
       <p class="building" data-i18n="ai_next"><span class="chip">In progress</span> Wrenchbook, a service-manual assistant that cites the exact page. I built the eval set first: a 44-page test manual generated from 159 facts, with 30 questions tied to them.</p>
+      <p class="building" data-i18n="ai_next2"><span class="chip">In progress</span> A local model trained on a local doctor’s published material. The plan pairs retrieval for cited facts with fine-tuning on my 8 GB GPU, using only training data licensed for commercial use, and judges every version against a fixed set of questions. No training has run yet.</p>
     </section>
 
     <section id="now" class="feature">
