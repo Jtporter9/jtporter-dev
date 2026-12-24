@@ -123,7 +123,7 @@ export const projects = [
   {
     name: 'PowDex',
     url: 'https://powdex.app',
-    detail: 'Free 15-day snow forecast for Utah ski resorts. Cut its next-day miss 17% in testing (Next.js, Python).',
+    detail: 'Free 15-day snow forecast app; cut its next-day miss 17% in testing.',
   },
   {
     name: 'agent-memory-stack',
