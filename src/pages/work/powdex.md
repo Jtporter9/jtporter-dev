@@ -9,6 +9,11 @@ stack: Next.js, TypeScript, Tailwind, Python, Postgres
 result: 17% smaller next-day miss in testing
 ---
 
+<figure>
+  <img src="/work/powdex/forecast.webp" width="1784" height="1774" alt="PowDex chart for Alta showing 10 days of measured snow and 15 days of forecast snow, with the hour blocks for Friday, Dec 25 below it" />
+  <figcaption>Alta on Dec 24, 2026: measured snow on the left, the forecast on the right. Dashed bars are the less certain days.</figcaption>
+</figure>
+
 ## The problem
 
 I grew up skiing and snowboarding, and every snow app seems to have its own number. It's hard to tell why, or which one to trust.
@@ -21,6 +26,14 @@ Weather models mostly agree on how much water will fall. Apps disagree on how ma
 - **Turned water into snow.** PowDex works out how light or heavy the snow will be from the temperature during the storm, then shows a low, likely and high amount.
 - **Made it grade itself.** It scores its forecasts against measured snow. A weekly job adjusts the math only when the change also wins on weeks it wasn't tuned on. That job is plain statistics, not AI.
 - **Kept it quick.** Switching between a resort's tabs is now **3 to 6 times faster**, with no trip back to the server.
+
+<figure>
+  <div class="pair">
+    <img src="/work/powdex/phone-forecast.webp" width="780" height="1688" loading="lazy" alt="The same snow chart on a phone, with a tab bar at the bottom" />
+    <img src="/work/powdex/phone-sources.webp" width="780" height="1688" loading="lazy" alt="Phone screen comparing PowDex's estimate with six other forecasts, from 3.2 to 8 inches" />
+  </div>
+  <figcaption>On a phone: the snow chart, and each source on its own so you can see where they disagree.</figcaption>
+</figure>
 
 ## The result
 
