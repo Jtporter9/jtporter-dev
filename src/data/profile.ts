@@ -118,8 +118,13 @@ export const experience: Job[] = [
   },
 ];
 
-// Open-source work shown on the resume. The homepage lists its own cards.
+// Projects shown on the resume. The homepage lists its own cards.
 export const projects = [
+  {
+    name: 'PowDex',
+    url: 'https://powdex.app',
+    detail: 'Free 15-day snow forecast for Utah ski resorts. Cut its next-day miss 17% in testing (Next.js, Python).',
+  },
   {
     name: 'agent-memory-stack',
     url: 'https://github.com/Jtporter9/agent-memory-stack',

@@ -89,6 +89,7 @@ const ES = {
   j_lm: 'Empleado #5. Ayudé a migrar el producto de Angular a React, creé la búsqueda de medicamentos mientras escribes y ayudé a construir un sistema que enviaba archivos por fax a farmacias y médicos, mientras las transacciones mensuales crecían de 7 mil a más de 50 mil.',
   open: 'Disponible para trabajar · Remoto de preferencia', nav_contact: 'Contacto',
   st1: 'Tiempo de carga de la Room Matrix', st2: 'Reconstrucción', st2v: '~2 meses', st3: 'Escala', st3v: 'Cientos de resorts',
+  p_pd: 'PowDex: un pronóstico de nieve para Utah', p_pd_d: 'Menos error en el pronóstico del día siguiente, en pruebas, en la app gratuita de nieve a 15 días que diseñé, construí y mantengo.',
   p_hw_s: 'En línea', p_hw_d: 'Proyecto personal: ayudé a construir el sitio web de un negocio de bienestar.', visit: 'Visitar el sitio →',
   rm_more: 'Leer la historia de la Room Matrix →',
   p_rm: 'Reconstruyendo la Room Matrix', p_rm_d: 'Tiempo de carga tras la reconstrucción, antes de 30–90 segundos, en cientos de resorts.',
