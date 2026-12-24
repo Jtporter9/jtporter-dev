@@ -89,6 +89,8 @@ const ES = {
   j_lm: 'Empleado #5. Ayudé a migrar el producto de Angular a React, creé la búsqueda de medicamentos mientras escribes y ayudé a construir un sistema que enviaba archivos por fax a farmacias y médicos, mientras las transacciones mensuales crecían de 7 mil a más de 50 mil.',
   open: 'Disponible para trabajar · Remoto de preferencia', nav_contact: 'Contacto',
   st1: 'Tiempo de carga de la Room Matrix', st2: 'Reconstrucción', st2v: '~2 meses', st3: 'Escala', st3v: 'Cientos de resorts',
+  p_ppl_s: '8 días', p_ppl: 'El lanzamiento de Pixel Peak Labs, mi estudio', p_ppl_d: 'Del plan aprobado al sitio en vivo, para el estudio de software que fundé y dirijo.',
+  p_pip2: 'Pip, el primer producto de mi estudio', p_pip2_d: 'Una recepcionista de IA que contesta el teléfono de un negocio pequeño de día o de noche y agenda el trabajo.',
   p_pd: 'PowDex: un pronóstico de nieve para Utah', p_pd_d: 'Menos error en el pronóstico del día siguiente, en pruebas, en la app gratuita de nieve a 15 días que diseñé, construí y mantengo.',
   p_hw_s: 'En línea', p_hw_d: 'Proyecto personal: ayudé a construir el sitio web de un negocio de bienestar.', visit: 'Visitar el sitio →',
   rm_more: 'Leer la historia de la Room Matrix →',

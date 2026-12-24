@@ -10,6 +10,11 @@ stack: Python, Pipecat, Twilio, Deepgram, Claude Haiku, Speechify, Cloudflare Wo
 result: Live on a real phone number
 ---
 
+<figure>
+  <img src="/work/pip/hero.webp" width="1760" height="1118" alt="Pip product page with the headline Your phone rings. Pip picks up, beside a phone showing a sample call that ends in a booking" />
+  <figcaption>The Pip product page, with a sample call.</figcaption>
+</figure>
+
 ## The problem
 
 A small shop loses work every time the phone rings and nobody can pick up. Human answering services cost several times what an AI one does.
@@ -25,6 +30,11 @@ Pip is a streaming voice pipeline built on **Pipecat**. A call comes in through 
 - **It reads details back** before it writes anything, and it only states facts that are in the business's own file.
 - **Guardrails are in code.** Pip says it's an AI in the first sentence, calls are capped in length and per caller per day, and demo links are single use.
 - **177 tests** cover the booking logic, profiles, and call flow.
+
+<figure>
+  <img src="/work/pip/demo.webp" width="1760" height="776" loading="lazy" alt="Sample Pip call about a leaking sink next to the booking recap with customer, job, address and time" />
+  <figcaption>Sample screens: a call on the left, and the booking recap the shop gets on the right.</figcaption>
+</figure>
 
 ## Picking the model
 
@@ -52,4 +62,4 @@ Latency matters more than polish on a phone call. I measured the median time to 
 - A filler line played on a timer talks over the real answer. It has to cancel when the model starts responding.
 - Very short replies sound flat from some voices, so Pip joins a one-word sentence to the next one before speaking it.
 
-You can try Pip on [pixelpeaklabs.dev](https://pixelpeaklabs.dev).
+You can have Pip call you from [its product page](https://pixelpeaklabs.dev/phone-receptionist/).
