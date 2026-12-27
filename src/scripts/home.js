@@ -190,7 +190,7 @@ layout();
 let saved = 'en'; try { saved = localStorage.getItem('jt-lang') || 'en'; } catch (e) {}
 setLang(saved);
 
-/* ---------- opening: the page is readable at once; the bar checks in, the stays drop into their rooms, a wave of rooms lights from the mark ---------- */
+/* ---------- opening: the page is readable at once; the dot drops onto the j, the stays drop into their rooms, a wave of rooms lights from the mark ---------- */
 (function opening() {
   const root = document.documentElement, logo = document.getElementById('logo');
   if (!logo) return;

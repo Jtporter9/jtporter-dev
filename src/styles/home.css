@@ -14,10 +14,10 @@
 a.logo:hover { color: var(--fg); }
 a.logo:hover span { color: var(--fg); }
 
-/* Opening: nothing is hidden. The amber bar checks in on the mark and the stays drop into their rooms, all inside 0.65s. */
-.play .mk .bar { transform-box: fill-box; transform-origin: center; animation: checkin 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+/* Opening: nothing is hidden. The amber cell drops onto the j and bounces once and the stays drop into their rooms, all inside 0.65s. */
+.play .mk .bar { transform-box: fill-box; transform-origin: center; animation: checkin 0.55s cubic-bezier(0.3, 0, 0.6, 1) backwards; }
 .play .res { animation: drop 0.38s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; animation-delay: calc(var(--i, 0) * 35ms + 80ms); }
-@keyframes checkin { from { transform: translate(55%, -150%) rotate(-10deg); opacity: 0; } }
+@keyframes checkin { 0% { transform: translateY(-160%) rotate(-25deg); opacity: 0; } 45% { transform: translateY(8%) scale(1.12, 0.85); opacity: 1; } 70% { transform: translateY(-35%) rotate(4deg); } 100% { transform: none; } }
 @keyframes drop { from { transform: translateY(-1.25rem) scale(0.94); opacity: 0; } }
 
 .id h1 { font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
@@ -159,7 +159,7 @@ html { scroll-behavior: smooth; }
 .building .chip { margin-right: 0.5rem; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 
 /* ===== review mock: proposed changes ===== */
-.logo { display: block; width: 2.5rem; margin: 0 0 1.25rem; color: var(--fg); }
+.logo { display: block; width: 1.9rem; margin: 0 0 1rem; color: var(--fg); }
 .logo .mk, .brand .mk { display: block; width: 100%; height: auto; fill: currentColor; }
 .mk .bar { fill: var(--accent); }
 a.logo:hover { color: var(--fg); }
@@ -245,8 +245,8 @@ a.logo:hover { color: var(--fg); }
 @media (max-width: 560px) { .feature .stats { grid-template-columns: minmax(0, 1fr); } .feature .stats div { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; } .feature .stats div:first-child { border-top: 0; } }
 
 /* Short windows: the left column must always fit, so it sheds extras by height. These come last so they win. */
-@media (max-height: 880px) and (min-width: 901px) {
-  .id { padding-block: 2rem 1.5rem; } .logo { width: 2rem; margin-bottom: 0.75rem; }
+@media (max-height: 899px) and (min-width: 901px) {
+  .id { padding-block: 2rem 1.5rem; } .logo { width: 1.6rem; margin-bottom: 0.75rem; }
   .portrait { width: 4.75rem; margin-bottom: 0.75rem; } .drag-hint { display: none; }
   .id h1 { font-size: 2.5rem; } .nav { margin-top: 1.25rem; } .nav a { padding-block: 0.15rem; }
 }
@@ -255,3 +255,5 @@ a.logo:hover { color: var(--fg); }
 /* Stays keep a bright amber in both themes; text and buttons use the deeper amber in light. */
 .res:not(.maint):not(.bad) { background: var(--stay); color: var(--stay-ink); }
 .mk .bar { fill: var(--stay); }
+
+.mk { overflow: visible; }
