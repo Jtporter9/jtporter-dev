@@ -6,6 +6,10 @@ import '../styles/home.css';
 ---
 
 <Base home ogType="profile" description="Senior software and AI engineer with 10 years of experience. I build React and TypeScript products, AI agents, voice AI and MCP servers. Based in Utah, open to remote roles." jsonLd={[{ '@type': 'ProfilePage', url: 'https://jtporter.dev/', name: 'JT Porter', mainEntity: { '@id': 'https://jtporter.dev/#person' } }]}>
+<!-- Opening: only with scripting and motion on, and not when coming back from another page here. Waits for the first paint, so it is always seen. -->
+<script is:inline>(function(){var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate';if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||t==='back_forward'||(t!=='reload'&&/\/(work|resume|now)\//.test(document.referrer)&&document.referrer.indexOf(location.origin)===0))return;document.documentElement.classList.add('intro-on')})()</script>
+<div class="intro" id="intro" aria-hidden="true"></div>
+<div class="intro-logo" id="intro-logo" aria-hidden="true"><span class="name-big"><svg class="mk" viewBox="-8.1 -166.2 135.5 202.8" aria-hidden="true"><path d="M7.82 36.57Q4.83 36.57 1.5 36.23Q-1.84 35.88 -5.29 35.19L-8.05 6.67Q2.3 8.05 6.67 4.95Q11.04 1.84 11.04 -8.28V-120.75H44.16V-7.36Q44.16 4.37 41.52 12.77Q38.87 21.16 33.93 26.45Q28.98 31.74 22.43 34.16Q15.87 36.57 7.82 36.57Z"/><path d="M105.8 2.53Q85.79 2.53 75.79 -7.82Q65.78 -18.17 65.78 -39.79V-94.53H52.21V-116.15H54.05Q66.7 -117.53 72.11 -124.31Q77.51 -131.1 78.66 -144.9L78.89 -147.89H98.67V-120.75H127.42V-93.84H98.67V-42.78Q98.67 -34.04 102.93 -30.13Q107.18 -26.22 113.62 -26.22Q117.07 -26.22 120.64 -27.26Q124.2 -28.29 127.42 -30.13V-0.69Q120.75 1.15 115.46 1.84Q110.17 2.53 105.8 2.53Z"/><rect class="bar" x="8.4" y="-166.2" width="38.2" height="38.2" rx="5.3"/></svg><span class="ltrs"><span style="--n:0">p</span><span style="--n:1">o</span><span style="--n:2">r</span><span style="--n:3">t</span><span style="--n:4">e</span><span style="--n:5">r</span></span></span></div>
 <div class="shell">
   <header class="id">
     <figure class="portrait" id="portrait" tabindex="0" role="group" aria-label="Photo. Drag it or use the arrow keys to move it. Escape puts it back."><Image src={portrait} alt="JT Porter leaning against a cinderblock wall, smiling, in a white tee and jeans" widths={[112, 176, 224, 336]} sizes="(max-width: 900px) 5.5rem, 7rem" loading="eager" fetchpriority="high" draggable="false" /></figure>
@@ -39,13 +43,16 @@ import '../styles/home.css';
   </header>
 
   <nav class="jump" aria-label="Sections">
-    <a href="#top" data-i18n="nav_top_s">Board</a>
-    <a href="#about" data-i18n="nav_about">About</a>
-    <a href="#ai" data-i18n="nav_ai">AI work</a>
-    <a href="#now" data-i18n="nav_now">TimeShareWare</a>
-    <a href="#experience" data-i18n="nav_exp">Experience</a>
-    <a href="#work" data-i18n="nav_work">Projects</a>
-    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <div class="jump-in">
+      <a href="#top" data-i18n="nav_top_s">Board</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#ai" data-i18n="nav_ai">AI work</a>
+      <a href="#now" data-i18n="nav_now">TimeShareWare</a>
+      <a href="#experience" data-i18n="nav_exp">Experience</a>
+      <a href="#work" data-i18n="nav_work">Projects</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <span class="ind" aria-hidden="true"></span>
+    </div>
   </nav>
 
   <main class="story" id="main">

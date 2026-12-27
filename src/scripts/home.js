@@ -41,17 +41,53 @@ pf.addEventListener('keydown', e => {
 addEventListener('resize', () => setP(0, 0));
 
 /* ---------- active nav ---------- */
-const links = [...document.querySelectorAll('.nav a, .jump a')], jump = document.querySelector('.jump');
+const links = [...document.querySelectorAll('.nav a, .jump a')], jump = document.querySelector('.jump-in'), ind = jump.querySelector('.ind');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// Phone menu: the underline and the row glide to the current section together, and can change direction mid-way.
+const glide = { x: 0, w: 0, s: 0, tx: 0, tw: 0, ts: 0, raf: 0, last: 0, held: false, set: false };
+function glideTo(a, snap) {
+  if (!a || !jump.clientWidth) return;
+  const w = a.offsetWidth, max = jump.scrollWidth - jump.clientWidth;
+  glide.tx = a.offsetLeft; glide.tw = w; glide.ts = Math.max(0, Math.min(max, a.offsetLeft - (jump.clientWidth - w) / 2)); glide.held = false;
+  if (snap || !glide.set || calm.matches) { glide.x = glide.tx; glide.w = glide.tw; glide.s = glide.ts; glide.set = true; paintGlide(); return; }
+  if (!glide.raf) { glide.s = jump.scrollLeft; glide.last = 0; glide.raf = requestAnimationFrame(stepGlide); }
+}
+function paintGlide() { ind.style.transform = `translateX(${glide.x}px) scaleX(${glide.w / 100})`; if (!glide.held) jump.scrollLeft = glide.s; }
+function stepGlide(now) {
+  const dt = glide.last ? Math.min(now - glide.last, 40) : 16; glide.last = now;
+  const k = 1 - Math.exp(-dt / 95), ks = 1 - Math.exp(-dt / 130);
+  glide.x += (glide.tx - glide.x) * k; glide.w += (glide.tw - glide.w) * k; glide.s += (glide.ts - glide.s) * ks;
+  const done = Math.abs(glide.tx - glide.x) < 0.3 && Math.abs(glide.tw - glide.w) < 0.3 && (glide.held || Math.abs(glide.ts - glide.s) < 0.5);
+  if (done) { glide.x = glide.tx; glide.w = glide.tw; glide.s = glide.ts; }
+  paintGlide(); glide.raf = done ? 0 : requestAnimationFrame(stepGlide);
+}
+jump.addEventListener('pointerdown', () => { glide.held = true; }); // a finger on the menu wins
+let current = 'top', lock = '', lockT = 0;
+function setActive(id, snap) {
+  current = id;
+  links.forEach(a => {
+    const on = a.getAttribute('href') === '#' + id; a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    if (on && a.parentElement === jump) glideTo(a, snap);
+  });
+}
+// After a tap the menu goes straight to that item and does not flicker through the sections it passes.
+let seen = 'top';
+const unlock = () => { if (!lock) return; lock = ''; clearTimeout(lockT); if (seen !== current) setActive(seen); };
+links.forEach(a => a.addEventListener('click', () => {
+  const h = a.getAttribute('href'); if (h[0] !== '#') return;
+  setActive(h.slice(1)); lock = current; clearTimeout(lockT); lockT = setTimeout(unlock, 1600);
+}));
+['wheel', 'touchmove'].forEach(t => addEventListener(t, unlock, { passive: true }));
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
-  links.forEach(a => {
-    const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('active', on);
-    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-    if (on && a.parentElement === jump) jump.scrollLeft = a.offsetLeft - 24;
-  });
+  seen = e.target.id;
+  if (lock) { if (seen === lock) unlock(); return; }
+  if (seen !== current) setActive(seen);
 }), { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('main section').forEach(s => io.observe(s));
-document.querySelectorAll('.nav a:first-child, .jump a:first-child').forEach(a => { if (a.getAttribute('href') === '#top') a.classList.add('active'); });
+const settle = () => setActive(current, true);
+settle(); addEventListener('resize', settle); document.fonts?.ready.then(settle);
 
 /* ---------- i18n ---------- */
 const ES = {
@@ -128,7 +164,7 @@ function setLang(l) {
   document.getElementById('lang-es').setAttribute('aria-pressed', l === 'es');
   renderHead(); say(T[lang].hint);
   stays.forEach((st, i) => { if (st.m) els[i].textContent = l === 'es' ? 'Mantenimiento' : 'Maintenance'; });
-  layout();
+  layout(); settle();
   try { localStorage.setItem('jt-lang', l); } catch (e) {}
 }
 document.getElementById('lang-en').onclick = () => setLang('en');
@@ -204,18 +240,45 @@ layout();
 let saved = 'en'; try { saved = localStorage.getItem('jt-lang') || 'en'; } catch (e) {}
 setLang(saved);
 
-/* ---------- opening: the page is readable at once; the dot drops onto the j, the stays drop into their rooms, a wave of rooms lights from the mark ---------- */
+/* ---------- opening: the dot drops onto a big jt, the letters check in, the name flies to its place and the stays drop into their rooms ---------- */
 (function opening() {
-  const root = document.documentElement, logo = document.getElementById('logo');
-  if (!logo) return;
+  const root = document.documentElement, logo = document.getElementById('logo'), intro = document.getElementById('intro'), big = document.getElementById('intro-logo');
   els.forEach((el, i) => el.style.setProperty('--i', i));
+  const wait = ms => new Promise(r => setTimeout(r, ms)), frame = () => new Promise(r => requestAnimationFrame(r));
+  const painted = () => new Promise(r => {
+    try { new PerformanceObserver((l, o) => { o.disconnect(); r(); }).observe({ type: 'paint', buffered: true }); } catch (e) { r(); }
+  });
   let off = 0;
-  const play = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    root.classList.remove('play'); void root.offsetWidth; root.classList.add('play');
-    const r = logo.getBoundingClientRect(); window.__wave?.(r.left + r.width / 2, r.top + r.height / 2);
-    clearTimeout(off); off = setTimeout(() => root.classList.remove('play'), 900);
+  const drop = dot => {
+    root.classList.remove('play', 'play-dot'); void root.offsetWidth; root.classList.add('play'); if (dot) root.classList.add('play-dot');
+    clearTimeout(off); off = setTimeout(() => root.classList.remove('play', 'play-dot'), 900);
   };
-  logo.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); play(); });
-  play();
+  const ring = el => { const r = el.getBoundingClientRect(); window.__wave?.(r.left + r.width / 2, r.top + r.height / 2); };
+  logo.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); if (!calm.matches) { drop(true); ring(logo); } });
+
+  const clear = () => { root.classList.remove('intro-on', 'intro-run', 'intro-go'); intro.remove(); big.remove(); };
+  if (!root.classList.contains('intro-on')) { clear(); return; }
+  let over = false;
+  const finish = () => { if (over) return; over = true; clear(); };
+  ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(t => addEventListener(t, finish, { once: true, passive: true }));
+  (async () => {
+    // Start only once something is on the screen: fonts (briefly), then the browser's own first-paint signal, then a frame.
+    await Promise.race([document.fonts?.load('700 1em "Bricolage Grotesque"'), wait(500)]);
+    await frame();
+    await Promise.race([painted(), wait(1200)]);
+    await frame();
+    if (over) return;
+    root.classList.add('intro-run');
+    await wait(330); if (over) return;
+    ring(big.querySelector('.bar'));
+    await wait(520); if (over) return;
+    const name = big.firstElementChild, a = name.getBoundingClientRect(), b = logo.getBoundingClientRect(), size = el => parseFloat(getComputedStyle(el).fontSize);
+    root.classList.add('intro-go');
+    if (b.bottom > 0) {
+      const k = size(logo) / size(name), ma = name.querySelector('.mk').getBoundingClientRect(), mb = logo.querySelector('.mk').getBoundingClientRect();
+      name.style.transform = `translate(${mb.left - a.left - (ma.left - a.left) * k}px, ${mb.top - a.top - (ma.top - a.top) * k}px) scale(${k})`;
+    } else name.style.opacity = 0;
+    drop(false);
+    await wait(480); finish();
+  })();
 })();
