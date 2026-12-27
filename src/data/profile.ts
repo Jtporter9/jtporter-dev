@@ -6,7 +6,7 @@ export const profile = {
   location: 'Utah · Open to remote',
   email: 'jtporter9@gmail.com',
   // Leave empty to hide the phone number on the resume.
-  phone: '(801) 623-7839',
+  phone: '',
   github: 'https://github.com/jtporter9',
   linkedin: 'https://linkedin.com/in/jtporter9',
   tagline: 'Ten years of product UI people rely on. Now building AI agents, voice AI, and the tools around them.',
