@@ -18,5 +18,11 @@
     "astro": "^7.3.8"
   },
   "type": "module",
-  "private": true
+  "private": true,
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "semver": "^7.8.6"
+  }
 }
