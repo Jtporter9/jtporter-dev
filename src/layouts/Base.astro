@@ -41,7 +41,7 @@ const path = Astro.url.pathname;
     {!home && (
       <header class="site-top">
         <div class="wrap top-inner">
-          <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg class="mk" viewBox="-8.1 -166.2 135.5 202.8" aria-hidden="true"><path d="M7.82 36.57Q4.83 36.57 1.5 36.23Q-1.84 35.88 -5.29 35.19L-8.05 6.67Q2.3 8.05 6.67 4.95Q11.04 1.84 11.04 -8.28V-120.75H44.16V-7.36Q44.16 4.37 41.52 12.77Q38.87 21.16 33.93 26.45Q28.98 31.74 22.43 34.16Q15.87 36.57 7.82 36.57Z"/><path d="M105.8 2.53Q85.79 2.53 75.79 -7.82Q65.78 -18.17 65.78 -39.79V-94.53H52.21V-116.15H54.05Q66.7 -117.53 72.11 -124.31Q77.51 -131.1 78.66 -144.9L78.89 -147.89H98.67V-120.75H127.42V-93.84H98.67V-42.78Q98.67 -34.04 102.93 -30.13Q107.18 -26.22 113.62 -26.22Q117.07 -26.22 120.64 -27.26Q124.2 -28.29 127.42 -30.13V-0.69Q120.75 1.15 115.46 1.84Q110.17 2.53 105.8 2.53Z"/><rect class="bar" x="8.4" y="-166.2" width="38.2" height="38.2" rx="5.3"/></svg></span>JT Porter</a>
+          <a class="brand" href="/" aria-label="JT Porter, home"><svg class="mk" viewBox="-8.1 -166.2 135.5 202.8" aria-hidden="true"><path d="M7.82 36.57Q4.83 36.57 1.5 36.23Q-1.84 35.88 -5.29 35.19L-8.05 6.67Q2.3 8.05 6.67 4.95Q11.04 1.84 11.04 -8.28V-120.75H44.16V-7.36Q44.16 4.37 41.52 12.77Q38.87 21.16 33.93 26.45Q28.98 31.74 22.43 34.16Q15.87 36.57 7.82 36.57Z"/><path d="M105.8 2.53Q85.79 2.53 75.79 -7.82Q65.78 -18.17 65.78 -39.79V-94.53H52.21V-116.15H54.05Q66.7 -117.53 72.11 -124.31Q77.51 -131.1 78.66 -144.9L78.89 -147.89H98.67V-120.75H127.42V-93.84H98.67V-42.78Q98.67 -34.04 102.93 -30.13Q107.18 -26.22 113.62 -26.22Q117.07 -26.22 120.64 -27.26Q124.2 -28.29 127.42 -30.13V-0.69Q120.75 1.15 115.46 1.84Q110.17 2.53 105.8 2.53Z"/><rect class="bar" x="8.4" y="-166.2" width="38.2" height="38.2" rx="5.3"/></svg><span aria-hidden="true">Porter</span></a>
           <nav aria-label="Primary">
             <a href="/#ai">AI work</a>
             <a href="/#work">Projects</a>
@@ -93,9 +93,10 @@ const path = Astro.url.pathname;
 
   .site-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; }
-  .brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 0.7rem; }
-  .brand .mark { width: 1.15rem; color: var(--fg); } .brand .mk { display: block; width: 100%; fill: currentColor; } .mk .bar { fill: var(--stay); }
-  .brand .mark span { color: var(--accent); }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1; letter-spacing: -0.02em; }
+  /* The mark stands in for "JT": same font size and baseline as the word beside it. */
+  .mk { display: inline-block; height: 0.882em; width: auto; vertical-align: -0.159em; margin-right: 0.17em; fill: currentColor; overflow: visible; }
+  .mk .bar { fill: var(--stay); }
   .site-top nav { display: flex; gap: 1.5rem; font-size: 0.9375rem; }
   .site-top nav a { color: var(--muted); }
   .site-top nav a:hover, .site-top nav a[aria-current='page'] { color: var(--fg); }
