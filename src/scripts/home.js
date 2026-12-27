@@ -80,7 +80,7 @@ const ES = {
   ai_next: '<span class="chip">En progreso</span> Wrenchbook, un asistente de manuales de servicio que cita la página exacta. Primero construí el conjunto de evaluación: un manual de prueba de 44 páginas generado a partir de 159 datos, con 30 preguntas ligadas a ellos.',
   ai_next2: '<span class="chip">En progreso</span> Un modelo local entrenado con el material publicado de un médico local. El plan combina recuperación para datos con cita y ajuste fino en mi GPU de 8 GB, usando solo datos de entrenamiento con licencia comercial, y evalúa cada versión con un conjunto fijo de preguntas. Todavía no se ha ejecutado ningún entrenamiento.',
   d_ppl: '2026 — Hoy',
-  j_ppl: 'Construí Pip, una recepcionista de voz con IA en una línea telefónica real, y dirijo un equipo autoalojado de agentes Hermes que ha fusionado más de 230 pull requests. Publiqué como código abierto la memoria que comparten.',
+  j_ppl: 'Construí Pip, una recepcionista de voz con IA en una línea telefónica real, y dirijo un equipo autoalojado de agentes Hermes que ha fusionado más de 260 pull requests. Publiqué como código abierto la memoria que comparten.',
   d_tsw: '2022 — Hoy',
   j_tsw: 'Reconstruí la Room Matrix (cargas de 30–90 s a 1–10 s), construí pantallas clave de reservación y lideré la modernización de la UI para empresas de resorts como Vidanta y Hyatt.',
   j_readeo: 'Contratado como líder. Dirigí un equipo de 7 ingenieros además de sprints y planeación, y lancé la app de Readeo en App Store y Google Play, construida con React Native.',

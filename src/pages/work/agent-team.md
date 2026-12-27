@@ -4,10 +4,10 @@ title: A team of agents that ships real code
 company: Pixel Peak Labs
 years: 2026
 back: /#ai
-summary: I run a self-hosted team of Hermes agents that plans, builds, and reviews my studio's website through GitHub. They've merged more than 230 pull requests, and I approve what goes to production.
+summary: I run a self-hosted team of Hermes agents that plans, builds, and reviews my studio's website through GitHub. They've merged more than 260 pull requests, and I approve what goes to production.
 role: Founder and engineer
 stack: Hermes Agent, Claude, GitHub, Discord, Ubuntu Server, systemd, Tailscale, Playwright
-result: 230+ merged pull requests
+result: 260+ merged pull requests
 ---
 
 ## The idea
@@ -52,7 +52,7 @@ A one-week audit showed about **47 million tokens**, mostly from two long chat s
 
 ## Results
 
-The agents built and maintain [pixelpeaklabs.dev](https://pixelpeaklabs.dev): **182 tickets written, 236 pull requests opened, 232 merged** at last count.
+The agents built and maintain [pixelpeaklabs.dev](https://pixelpeaklabs.dev): **189 tickets written, 269 pull requests opened, 265 merged** at last count.
 
 I run a second team the same way for a paper-trading lab. Three agents propose ideas and write reports, a risk guard written in ordinary code decides, and the hard limits live in a file only I can edit. It trades simulated money only.
 

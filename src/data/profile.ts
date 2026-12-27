@@ -13,7 +13,7 @@ export const profile = {
   summary:
     'Senior full-stack engineer, frontend-leaning, with 10 years building React and TypeScript products. ' +
     'Since November 2026 I’ve built and run AI systems full time: ' +
-    'a voice agent on a live phone line, a self-hosted team of Hermes agents with 230+ merged pull requests, ' +
+    'a voice agent on a live phone line, a self-hosted team of Hermes agents with 260+ merged pull requests, ' +
     'self-hosted MCP servers for agent memory and tools, and a tuned local model. Former lead of a 7-person team. Fluent Spanish.',
   openTo:
     'Product, full-stack, and forward-deployed engineering roles at companies building AI. ' +
@@ -44,7 +44,7 @@ export const experience: Job[] = [
     highlights: [
       'Built Pip, a voice AI receptionist that answers a live phone line and books appointments: a Pipecat pipeline (Twilio, Deepgram, Claude Haiku, Speechify) with booking tools, per-business profiles, call caps, and 177 tests.',
       'Chose Pip’s model and voice by measurement: a 7-model bake-off over 17 call scenarios (Haiku at ~97% accuracy for about 1/20 of Sonnet’s cost per call) and a 5-provider test of time to first audio.',
-      'Run a self-hosted team of Hermes agents (planner, builder, QA) that ships pixelpeaklabs.dev (TypeScript on Cloudflare Workers) through GitHub: 230+ merged pull requests, a rule-based gate for risky changes, and models routed by job.',
+      'Run a self-hosted team of Hermes agents (planner, builder, QA) that ships pixelpeaklabs.dev (TypeScript on Cloudflare Workers) through GitHub: 260+ merged pull requests, a rule-based gate for risky changes, and models routed by job.',
       'Open-sourced the memory my agents share (agent-memory-stack): a self-hosted MCP server with a nightly job that proposes edits as pull requests, 15-minute git snapshots, and a secret scan before every commit.',
       'Built and open-sourced mcp-toolbox, a Python MCP server that gives Claude and my agents research tools on web and phone.',
       'Tuned a local model (llama.cpp, OpenAI-compatible API) on an 8 GB GPU from 13.8 to 19.4 tokens/sec with quality gates held.',
@@ -56,7 +56,7 @@ export const experience: Job[] = [
     location: 'Kaysville, UT',
     title: 'Senior Software Engineer',
     start: 'Aug 2022',
-    end: 'Oct 2026',
+    end: 'Nov 2026',
     blurb: 'Enterprise timeshare and resort management platform used by 7–10 resort companies, including Vidanta and Hyatt, across hundreds of resorts.',
     highlights: [
       'Rebuilt the Room Matrix in about 2 months, cutting load times from 30–90 seconds to 1–10 seconds with a faster data API and lazy loading, across hundreds of resorts and thousands of rooms.',
