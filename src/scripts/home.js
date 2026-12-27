@@ -101,7 +101,7 @@ const ES = {
   j_pfg: 'Desarrollé y mantuve temas de WordPress y gestioné los sitios en varios servicios de hosting, ayudé a crear la biblioteca de diseño usada en toda esta empresa Fortune 250 y actualicé principal.com.',
   j_rmn: 'Ayudé a migrar Rx Saver de Angular a React/Redux y aumenté la cobertura de pruebas un 40%. Rx Saver fue adquirida después por GoodRx.',
   j_lm: 'Uno de los primeros cinco empleados. Creé la búsqueda de medicamentos mientras escribes y ayudé a construir un sistema que enviaba archivos por fax a farmacias y médicos, mientras las transacciones mensuales crecían de 7 mil a más de 50 mil.',
-  open: 'Disponible para puestos de producto con IA y full-stack, de preferencia remotos', nav_contact: 'Contacto',
+  tenure: '10 años en software, ahora también ingeniero de IA', nav_contact: 'Contacto',
   st1: 'Tiempo de carga de la Room Matrix', st2: 'Reconstrucción', st2v: '~2 meses', st3: 'Escala', st3v: 'Cientos de resorts',
   p_ppl_s: '8 días', p_ppl: 'El lanzamiento de Pixel Peak Labs, mi estudio', p_ppl_d: 'Del plan aprobado al sitio en vivo, para el estudio de software que fundé y dirijo.',
   p_pd: 'PowDex: un pronóstico de nieve para Utah', p_pd_d: 'Menor error en el pronóstico del día siguiente, en pruebas, para la app gratuita de nieve a 15 días que diseñé, construí y mantengo.',
