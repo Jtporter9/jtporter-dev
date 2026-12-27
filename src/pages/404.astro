@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="This page does not exist." noindex>
+  <article class="wrap lost">
+    <h1>There’s no room at this address</h1>
+    <p>The page may have moved, or the link has a typo.</p>
+    <div class="row" aria-hidden="true"><span>404</span><i></i></div>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/#work">Projects</a></li>
+      <li><a href="/resume/">Resume</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </article>
+</Base>
+
+<style>
+  .lost { max-width: 46rem; padding-top: 5rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+  p { color: var(--muted); font-size: 1.125rem; margin: 1rem 0 0; }
+  .row { display: flex; align-items: center; gap: 1.25rem; margin: 2.5rem 0; padding: 0.75rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.75rem; font: 500 0.875rem var(--mono); }
+  .row i { flex: 1; height: 2.25rem; border: 1px dashed var(--muted); border-radius: 0.4rem; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding: 0; margin: 0; }
+  li a { display: inline-block; padding-block: 0.6rem; }
+</style>

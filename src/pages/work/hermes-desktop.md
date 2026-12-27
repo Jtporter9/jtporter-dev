@@ -8,16 +8,18 @@ summary: Hermes Agent is the open source agent I run every day. I've opened four
 role: Contributor
 stack: Electron, React, TypeScript, Vitest, Playwright
 result: 4 open pull requests
+published: "2026-12-26"
+updated: "2026-12-26"
 ---
 
 <figure>
-  <img src="/work/hermes-desktop/drag.webp" width="1280" height="860" alt="Hermes Desktop with a chat being dragged onto a project called Website, which is outlined in blue" />
+  <img src="/work/hermes-desktop/drag.webp" srcset="/work/hermes-desktop/drag-800.webp 800w, /work/hermes-desktop/drag-1200.webp 1200w, /work/hermes-desktop/drag.webp 1280w" sizes="(max-width: 46rem) 92vw, 44rem" width="1280" height="860" alt="Hermes Desktop with a chat being dragged onto a project called Website, which is outlined in blue" />
   <figcaption>Dragging a chat onto a project. The outline shows where it will land.</figcaption>
 </figure>
 
 ## Why I started
 
-My studio runs on three [Hermes agents](/work/agent-team), so I notice the rough edges in the tools around them. Hermes is open source, so I started fixing some.
+My studio runs on three [Hermes agents](/work/agent-team/), so I notice the rough edges in the tools around them. Hermes is open source, so I started fixing some.
 
 ## The feature: drag a chat onto a project
 
@@ -28,7 +30,7 @@ In the redesigned sidebar, filing a chat meant right-clicking and picking a proj
 - **What's outlined is what you get.** The sidebar can scroll or update while you hold a chat, so a drop only counts on the project that's outlined.
 
 <figure>
-  <img src="/work/hermes-desktop/moved.webp" width="1280" height="860" loading="lazy" alt="The chat has left the list, and a message says Moved to Website with an Undo button" />
+  <img src="/work/hermes-desktop/moved.webp" srcset="/work/hermes-desktop/moved-800.webp 800w, /work/hermes-desktop/moved-1200.webp 1200w, /work/hermes-desktop/moved.webp 1280w" sizes="(max-width: 46rem) 92vw, 44rem" width="1280" height="860" loading="lazy" alt="The chat has left the list, and a message says Moved to Website with an Undo button" />
   <figcaption>After the drop: the chat is filed, and Undo puts it back.</figcaption>
 </figure>
 

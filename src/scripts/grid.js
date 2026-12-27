@@ -4,12 +4,12 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- cursor-lit room grid ---------- */
 const cv = document.getElementById('grid'), ctx = cv.getContext('2d');
 const S = 32; let W = 0, H = 0, mx = -999, my = -999, dpr = 1, raf = 0, wave = null;
-const rgb = () => getComputedStyle(document.documentElement).getPropertyValue('--cell').trim();
-const line = () => getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
+let c = '', l = '';
+const colors = () => { const st = getComputedStyle(document.documentElement); c = st.getPropertyValue('--cell').trim(); l = st.getPropertyValue('--line').trim(); };
 function size() { dpr = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; draw(); }
 function draw() {
   raf = 0; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  const c = rgb(), l = line(), R = 150;
+  const R = 150;
   ctx.strokeStyle = l; ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.beginPath();
   for (let x = 0; x <= W; x += S) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
   for (let y = 0; y <= H; y += S) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
@@ -46,7 +46,8 @@ function draw() {
 }
 addEventListener('resize', size);
 if (!reduce) addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(draw); });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colors(); draw(); });
+colors();
 size();
 window.__wave = (x, y) => { if (reduce) return; wave = { x, y, t: performance.now() }; if (!raf) raf = requestAnimationFrame(draw); };
 window.__redraw = () => { if (!raf) raf = requestAnimationFrame(draw); };

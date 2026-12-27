@@ -8,6 +8,9 @@ summary: I run a self-hosted team of Hermes agents that plans, builds, and revie
 role: Founder and engineer
 stack: Hermes Agent, Claude, GitHub, Discord, Ubuntu Server, systemd, Tailscale, Playwright
 result: 260+ merged pull requests
+published: "2026-12-17"
+updated: "2026-12-26"
+description: "How I run a self-hosted team of Hermes AI agents that plans, builds and reviews my studio’s website through GitHub, with me approving releases."
 ---
 
 ## The idea

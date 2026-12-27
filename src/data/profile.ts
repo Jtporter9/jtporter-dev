@@ -3,10 +3,8 @@
 export const profile = {
   name: 'JT Porter',
   role: 'Senior Software Engineer',
-  location: 'Utah · Open to remote',
+  location: 'Utah, open to remote',
   email: 'jtporter9@gmail.com',
-  // Leave empty to hide the phone number on the resume.
-  phone: '',
   github: 'https://github.com/jtporter9',
   linkedin: 'https://linkedin.com/in/jtporter9',
   tagline: 'Ten years of product UI people rely on. Now building AI agents, voice AI, and the tools around them.',
@@ -14,7 +12,7 @@ export const profile = {
     'Senior full-stack engineer, frontend-leaning, with 10 years building React and TypeScript products. ' +
     'Since November 2026 I’ve built and run AI systems full time: ' +
     'a voice agent on a live phone line, a self-hosted team of Hermes agents with 260+ merged pull requests, ' +
-    'self-hosted MCP servers for agent memory and tools, and a tuned local model. Former lead of a 7-person team. Fluent Spanish.',
+    'self-hosted MCP servers for agent memory and tools, and a local model I sped up by 41%. Former lead of a 7-person team. Fluent Spanish.',
   openTo:
     'Product, full-stack, and forward-deployed engineering roles at companies building AI. ' +
     'Also senior frontend and engineering lead roles. Remote preferred.',
@@ -36,7 +34,7 @@ export const experience: Job[] = [
   {
     company: 'Pixel Peak Labs',
     url: 'https://pixelpeaklabs.dev',
-    location: 'Vineyard, UT · Remote',
+    location: 'Vineyard, UT, remote',
     title: 'Founder & AI Engineer',
     start: 'Nov 2026',
     end: 'Present',
@@ -48,7 +46,7 @@ export const experience: Job[] = [
       'Contribute to Hermes Desktop (Electron, React): four open pull requests, one drag-and-drop feature and three bug fixes.',
       'Open-sourced the memory my agents share (agent-memory-stack): a self-hosted MCP server with a nightly job that proposes edits as pull requests, 15-minute git snapshots, and a secret scan before every commit.',
       'Built and open-sourced mcp-toolbox, a Python MCP server that gives Claude and my agents research tools on web and phone.',
-      'Tuned a local model (llama.cpp, OpenAI-compatible API) on an 8 GB GPU from 13.8 to 19.4 tokens/sec with quality gates held.',
+      'Sped up a local model (llama.cpp, OpenAI-compatible API) on an 8 GB GPU from 13.8 to 19.4 tokens/sec with quality gates held.',
     ],
     caseStudy: '/work/agent-team',
   },
@@ -93,7 +91,7 @@ export const experience: Job[] = [
     ],
   },
   {
-    company: 'RetailMeNot · Rx Saver',
+    company: 'RetailMeNot, Rx Saver',
     location: 'Austin, TX',
     title: 'Software Engineer',
     start: 'Mar 2018',
@@ -112,7 +110,7 @@ export const experience: Job[] = [
     end: 'Mar 2018',
     blurb: 'Prescription discount startup, acquired by RetailMeNot in 2018.',
     highlights: [
-      'One of five initial employees; helped grow monthly transactions from 7,000 to 50,000+ through the acquisition by RetailMeNot.',
+      'One of the first five employees; helped grow monthly transactions from 7,000 to 50,000+ through the acquisition by RetailMeNot.',
       'Built search-as-you-type drug lookup, and helped build a system that faxed files to pharmacies and doctors.',
     ],
     caseStudy: '/work/lowestmed',
@@ -151,7 +149,7 @@ export const education = [
     location: 'Orem, UT',
     detail: 'Bachelor’s, Web Design & Development',
     year: '2018',
-    note: 'PHP, Laravel, WordPress & hosting coursework · Lacrosse club VP',
+    note: 'PHP, Laravel, WordPress & hosting coursework; Lacrosse club VP',
   },
   {
     school: 'DevMountain',

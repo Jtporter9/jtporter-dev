@@ -1,0 +1,5 @@
+# Everyone is welcome: search engines, AI search, AI assistants and AI training.
+User-agent: *
+Allow: /
+
+Sitemap: https://jtporter.dev/sitemap-index.xml

@@ -1,16 +1,41 @@
 ---
 import { profile } from '../data/profile';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
+import bodyFont from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
 import '../styles/tokens.css';
 
 interface Props {
   title?: string;
   description?: string;
   home?: boolean;
+  ogType?: 'website' | 'profile' | 'article';
+  jsonLd?: object[];
+  noindex?: boolean;
 }
 
-const { title, description = profile.tagline, home = false } = Astro.props;
-const pageTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${profile.role}`;
+const { title, description = profile.tagline, home = false, ogType = 'website', jsonLd = [], noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Senior software engineer: React, TypeScript, AI agents`;
 const path = Astro.url.pathname;
+const url = new URL(path, Astro.site).href;
+const ogImage = new URL('/og/default.png', Astro.site).href;
+const ogAlt = 'JT Porter, senior software engineer. Ten years of React and TypeScript products, now AI agents and voice AI.';
+const site = 'https://jtporter.dev';
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: profile.name, description: profile.tagline, inLanguage: 'en', publisher: { '@id': `${site}/#person` } },
+    {
+      '@type': 'Person', '@id': `${site}/#person`, name: profile.name, url: `${site}/`, jobTitle: profile.role, description: profile.summary,
+      address: { '@type': 'PostalAddress', addressRegion: 'UT', addressCountry: 'US' },
+      knowsLanguage: ['en', 'es'],
+      knowsAbout: ['React', 'React Native', 'TypeScript', 'Redux', 'Frontend performance', 'Design systems', 'Node.js', 'Python', 'C# / .NET', 'AI agents', 'Voice AI', 'Model Context Protocol (MCP) servers', 'Claude API', 'Pipecat', 'LLM evals', 'llama.cpp'],
+      worksFor: { '@type': 'Organization', name: 'Pixel Peak Labs', url: 'https://pixelpeaklabs.dev' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Utah Valley University' },
+      sameAs: [profile.github, profile.linkedin],
+    },
+    ...jsonLd,
+  ],
+};
 ---
 
 <!doctype html>
@@ -20,20 +45,31 @@ const path = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="author" content={profile.name} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={url} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#0e1320" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0e1320" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="me" href={profile.github} />
+    <link rel="me" href={profile.linkedin} />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -41,12 +77,13 @@ const path = Astro.url.pathname;
     {!home && (
       <header class="site-top">
         <div class="wrap top-inner">
-          <a class="brand" href="/" aria-label="JT Porter, home"><svg class="mk" viewBox="-8.1 -166.2 135.5 202.8" aria-hidden="true"><path d="M7.82 36.57Q4.83 36.57 1.5 36.23Q-1.84 35.88 -5.29 35.19L-8.05 6.67Q2.3 8.05 6.67 4.95Q11.04 1.84 11.04 -8.28V-120.75H44.16V-7.36Q44.16 4.37 41.52 12.77Q38.87 21.16 33.93 26.45Q28.98 31.74 22.43 34.16Q15.87 36.57 7.82 36.57Z"/><path d="M105.8 2.53Q85.79 2.53 75.79 -7.82Q65.78 -18.17 65.78 -39.79V-94.53H52.21V-116.15H54.05Q66.7 -117.53 72.11 -124.31Q77.51 -131.1 78.66 -144.9L78.89 -147.89H98.67V-120.75H127.42V-93.84H98.67V-42.78Q98.67 -34.04 102.93 -30.13Q107.18 -26.22 113.62 -26.22Q117.07 -26.22 120.64 -27.26Q124.2 -28.29 127.42 -30.13V-0.69Q120.75 1.15 115.46 1.84Q110.17 2.53 105.8 2.53Z"/><rect class="bar" x="8.4" y="-166.2" width="38.2" height="38.2" rx="5.3"/></svg><span aria-hidden="true">Porter</span></a>
+          <a class="brand" href="/" aria-label="JT Porter, home"><svg class="mk" viewBox="-8.1 -166.2 135.5 202.8" aria-hidden="true"><path d="M7.82 36.57Q4.83 36.57 1.5 36.23Q-1.84 35.88 -5.29 35.19L-8.05 6.67Q2.3 8.05 6.67 4.95Q11.04 1.84 11.04 -8.28V-120.75H44.16V-7.36Q44.16 4.37 41.52 12.77Q38.87 21.16 33.93 26.45Q28.98 31.74 22.43 34.16Q15.87 36.57 7.82 36.57Z"/><path d="M105.8 2.53Q85.79 2.53 75.79 -7.82Q65.78 -18.17 65.78 -39.79V-94.53H52.21V-116.15H54.05Q66.7 -117.53 72.11 -124.31Q77.51 -131.1 78.66 -144.9L78.89 -147.89H98.67V-120.75H127.42V-93.84H98.67V-42.78Q98.67 -34.04 102.93 -30.13Q107.18 -26.22 113.62 -26.22Q117.07 -26.22 120.64 -27.26Q124.2 -28.29 127.42 -30.13V-0.69Q120.75 1.15 115.46 1.84Q110.17 2.53 105.8 2.53Z"/><rect class="bar" x="8.4" y="-166.2" width="38.2" height="38.2" rx="5.3"/></svg><span aria-hidden="true">porter</span></a>
           <nav aria-label="Primary">
             <a href="/#ai">AI work</a>
             <a href="/#work">Projects</a>
             <a href="/#experience">Experience</a>
-            <a href="/resume" aria-current={path.startsWith('/resume') ? 'page' : undefined}>Resume</a>
+            <a href="/resume/" aria-current={path.startsWith('/resume') ? 'page' : undefined}>Resume</a>
+            <a href="/#contact">Contact</a>
           </nav>
         </div>
       </header>
@@ -60,6 +97,7 @@ const path = Astro.url.pathname;
             <a href={`mailto:${profile.email}`}>Email</a>
             <a href={profile.github}>GitHub</a>
             <a href={profile.linkedin}>LinkedIn</a>
+            <a href="/now/">Now</a>
           </p>
         </div>
       </footer>
@@ -98,13 +136,15 @@ const path = Astro.url.pathname;
   .mk { display: inline-block; height: 0.882em; width: auto; vertical-align: -0.159em; margin-right: 0.17em; fill: currentColor; overflow: visible; }
   .mk .bar { fill: var(--stay); }
   .site-top nav { display: flex; gap: 1.5rem; font-size: 0.9375rem; }
+  .site-top nav a, .site-footer a, .brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .brand { display: inline-block; line-height: 2.75rem; }
   .site-top nav a { color: var(--muted); }
   .site-top nav a:hover, .site-top nav a[aria-current='page'] { color: var(--fg); }
   .brand, .site-top nav a { white-space: nowrap; }
-  @media (max-width: 520px) { .site-top nav a:first-child, .site-top nav a:nth-child(3) { display: none; } }
+  @media (max-width: 520px) { .site-top nav a:first-child, .site-top nav a:nth-child(3), .site-top nav a:nth-child(5) { display: none; } }
 
   .site-footer { border-top: 1px solid var(--line); margin-top: 6rem; padding-block: 2rem; font-size: 0.9rem; color: var(--muted); }
-  .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
   .footer-inner p { margin: 0; display: flex; gap: 1.25rem; }
 
   @media print {

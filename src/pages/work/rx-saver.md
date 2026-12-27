@@ -1,12 +1,14 @@
 ---
 layout: ../../layouts/CaseStudy.astro
 title: Rewriting Rx Saver in React
-company: RetailMeNot · Rx Saver
+company: RetailMeNot, Rx Saver
 years: 2018–2019
 summary: After the acquisition, I helped migrate Rx Saver's frontend from Angular to React/Redux and raised unit-test coverage by 40%.
 role: Software engineer
 stack: React, Redux, Jest, Enzyme, Sass, .NET → Java/Spring
 result: +40% frontend test coverage
+published: "2026-10-14"
+updated: "2026-11-13"
 ---
 
 ## The problem

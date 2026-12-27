@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { now } from '../data/profile';
 ---
 
-<Base title="Now" description="What JT Porter is focused on right now.">
+<Base title="Now" description={`What JT Porter is working on and looking for, updated ${now.updated}: AI engineering roles, Pixel Peak Labs, Pip and local models.`}>
   <article class="wrap page">
     <p class="eyebrow">Updated {now.updated}</p>
     <h1>What I’m doing now</h1>

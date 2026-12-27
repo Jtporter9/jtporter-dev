@@ -32,90 +32,103 @@ pf.addEventListener('dblclick', () => setP(0, 0));
 pf.addEventListener('keydown', e => {
   const d = { ArrowLeft: [-S, 0], ArrowRight: [S, 0], ArrowUp: [0, -S], ArrowDown: [0, S] }[e.key];
   if (e.key === 'Escape') { setP(0, 0); return; }
-  if (!d) return; e.preventDefault(); setP(px + d[0], py + d[1]); hint.classList.add('gone');
+  if (!d) return; e.preventDefault();
+  // measure without the slide, so quick presses can't push the photo off screen
+  pf.style.transition = 'none'; const r = pf.getBoundingClientRect(); pf.style.transition = '';
+  if (r.left + d[0] < 0 || r.right + d[0] > document.documentElement.clientWidth || r.top + d[1] < 0 || r.bottom + d[1] > innerHeight) return;
+  setP(px + d[0], py + d[1]); hint.classList.add('gone');
 });
 addEventListener('resize', () => setP(0, 0));
 
 /* ---------- active nav ---------- */
-const links = [...document.querySelectorAll('.nav a')];
+const links = [...document.querySelectorAll('.nav a, .jump a')], jump = document.querySelector('.jump');
 const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  if (!e.isIntersecting) return;
+  links.forEach(a => {
+    const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    if (on && a.parentElement === jump) jump.scrollLeft = a.offsetLeft - 24;
+  });
 }), { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('main section').forEach(s => io.observe(s));
-links[0].classList.add('active');
+document.querySelectorAll('.nav a:first-child, .jump a:first-child').forEach(a => { if (a.getAttribute('href') === '#top') a.classList.add('active'); });
 
 /* ---------- i18n ---------- */
 const ES = {
+  hero_h: 'Interfaces de producto rápidas. Y ahora, agentes de IA.',
+  hero_p: 'Ingeniero full-stack sénior, con más peso en frontend. Arrastra una estancia: es una versión pequeña del tablero que reconstruí para empresas de resorts como Vidanta y Hyatt, donde la carga bajó de 30–90 segundos a 1–10.',
+  hs1v: '10 años', hs1: 'creando productos con React y TypeScript', hs2: 'pull requests fusionados por mi equipo de agentes', hs3: 'ingenieros en el equipo que dirigí',
+  nav_top: 'Prueba el tablero', nav_top_s: 'Tablero', email_me: 'Escríbeme', now_page: 'Ahora', at: 'en',
+  board_name: 'Tablero de habitaciones con estancias de ejemplo', board_help: 'Enfoca una estancia y usa las flechas del teclado para moverla a otra noche o habitación.',
+  t_ppl: 'Fundador e ingeniero de IA', t_tsw: 'Ingeniero de Software Sénior', t_rd: 'Líder del equipo de ingeniería', t_pfg: 'Ingeniero de Software', t_rmn: 'Ingeniero de Software', t_lm: 'Ingeniero full-stack',
   role: 'Ingeniero de Software Sénior',
-  pitch: 'Diez años creando interfaces de producto que la gente puede agarrar, arrastrar y en las que puede confiar. Ahora construyo agentes de IA, IA de voz y las herramientas que los rodean.',
   nav_about: 'Sobre mí', nav_ai: 'Trabajo con IA', nav_exp: 'Experiencia',
   nav_now: 'TimeShareWare', nav_work: 'Proyectos',
   hint_photo: 'Arrástrame. Me ajusto a la cuadrícula.',
-  tsw_meta: 'Ingeniero de Software Sénior · 2022 — 2026',
-  tsw_title: 'Construyo las herramientas con las que operan los resorts',
+  tsw_meta: 'Ingeniero de Software Sénior, 2022 a 2026',
+  tsw_title: 'Las herramientas con las que operan los resorts',
   tsw_lede: 'TimeShareWare crea la plataforma que de 7 a 10 empresas de resorts, incluidas Vidanta y Hyatt, usan para operar cientos de resorts. En un equipo de UI de unas siete personas, desarrollé con React, Redux y TypeScript sobre un backend en C# / .NET, revisé código, gestioné lanzamientos y fui el ingeniero de referencia para diseño y estilos.',
   b1: '<strong>Reconstruí la Room Matrix con arrastrar y soltar.</strong> El personal asigna reservaciones a habitaciones, cambia fechas y bloquea habitaciones por mantenimiento directamente en el tablero.',
   b2: '<strong>Reemplacé un tablero que no permitía arrastrar</strong> y tenía problemas constantes al asignar habitaciones y al mostrar las estancias correctamente.',
   b3: '<strong>La hice rápida.</strong> Una API de datos más veloz y carga diferida redujeron los tiempos de carga de 30–90 segundos a 1–10, en miles de habitaciones.',
-  pl1: 'Reservaciones', pl1d: 'Construí las pantallas de búsqueda de habitaciones, reservación y pago con uso o puntos, integradas de cerca con las APIs del backend.',
-  pl2: 'Líder de diseño y estilos', pl2d: 'Implementé la apariencia modernizada en gran parte de la aplicación.',
+  pl1: 'Reservaciones', pl1d: 'Construí las pantallas de búsqueda de habitaciones, reservación y pago con uso/puntos, integradas de cerca con las APIs del backend.',
+  pl2: 'Diseño y estilos', pl2d: 'Fui el ingeniero de referencia en estilos. Implementé la apariencia modernizada en gran parte de la aplicación.',
   pl3: 'Desarrollo con IA', pl3d: 'Adopté Claude Code desde el inicio. Enseñé Claude Skills al equipo y configuré nuestro contexto compartido de IA.',
 
   about1: 'Antes de eso pasé cuatro años como ingeniero sénior en <strong>TimeShareWare</strong>, donde reconstruí la <strong>Room Matrix</strong>, el tablero de arrastrar y soltar que empresas de resorts como Vidanta y Hyatt usan para gestionar miles de habitaciones, y reduje su tiempo de carga de hasta 90 segundos a 10 o menos. Es el tipo de interfaz que me encanta: densa, rápida y difícil de hacer bien.',
   about2: 'Antes dirigí un equipo de siete en <strong>Readeo</strong> para lanzar una app de lectura familiar, y fui uno de los primeros cinco empleados de <strong>LowestMed</strong>, que creció 7 veces y fue adquirida por RetailMeNot.',
   about3: 'Trabajo principalmente con React y TypeScript, uso Claude Code a diario y con gusto resuelvo problemas en inglés o en español. También llevo años creando temas de WordPress en PHP y alojando y administrando los sitios donde funcionan. Busco un equipo a largo plazo, idealmente uno que construya productos o herramientas de IA, donde pueda seguir programando y ayudar a definir las decisiones de arquitectura y diseño que mejoran un producto.',
   about_ai: 'Desde noviembre construyo sistemas de IA de tiempo completo en mi propio estudio, <strong>Pixel Peak Labs</strong>: una recepcionista de voz que contesta una línea telefónica real, un equipo de <strong>agentes Hermes</strong> que planea, construye y revisa código a través de GitHub, y la memoria y las herramientas MCP que construí para ellos. Pruebo antes de elegir. Siete modelos y cinco voces pasaron por pruebas comparativas antes de que Pip tuviera su cerebro y su voz.',
-  ai_meta: 'Ahora · Pixel Peak Labs · Nov 2026 — Hoy',
-  ai_title: 'Dos meses construyendo con agentes, voz y modelos locales',
-  ai_lede: 'Después de TimeShareWare abrí mi propio estudio y me dediqué por completo a la ingeniería de IA. Todo lo que ves aquí está construido y funciona hoy: un agente de voz en un número telefónico real, un equipo de agentes que publica el sitio de mi estudio, la memoria y las herramientas MCP que comparten y un modelo local ajustado en una PC para juegos.',
+  ai_meta: 'Pixel Peak Labs, noviembre de 2026 a la fecha',
+  ai_title: 'Construir con agentes, voz y modelos locales',
+  ai_lede: 'Después de TimeShareWare abrí mi propio estudio para trabajar en IA de tiempo completo. Todo esto ya está construido y funciona hoy: un agente de voz en un número telefónico real, un equipo de agentes que publica el sitio de mi estudio, la memoria y las herramientas que comparten y un modelo local rápido en una PC para juegos.',
   as1: 'Pull requests fusionados por mis agentes', as2: 'Modelos probados para elegir el cerebro de Pip', as3: 'Velocidad del modelo local en una GPU de 8 GB',
-  p_pip_s: 'En vivo', p_pip: 'Pip, una recepcionista de voz con IA', p_pip_d: 'Contesta una línea telefónica real y agenda citas. Construida sobre Pipecat con Claude Haiku, elegido tras comparar 7 modelos.',
+  p_pip_s: 'Nuevo', p_pip: 'Pip, una recepcionista de voz con IA', p_pip_d: 'El primer producto de mi estudio, ya construido y funcionando. Contesta una línea telefónica real y agenda citas. Usa Claude Haiku, elegido tras probar 7 modelos.',
   p_team: 'Un equipo de agentes que publica código real', p_team_d: 'Pull requests fusionados por tres agentes Hermes autoalojados que planean, construyen y revisan a través de GitHub. Yo apruebo lo que se publica.',
   p_hd: 'Contribuyo a Hermes Desktop', p_hd_d: 'Arrastrar y soltar para archivar chats y tres correcciones de errores, ahora en revisión, para el agente de código abierto que uso todos los días.',
   p_mem: 'Una sola memoria para todos los agentes', p_mem_d: 'Una memoria MCP autoalojada que Claude, Hermes y otros agentes leen y escriben. Código abierto, con una tarea nocturna de limpieza.',
-  p_mcp: 'Construyendo mis propias herramientas MCP', p_mcp_d: 'Un servidor MCP en Python que da a Claude y a mis agentes herramientas de YouTube, Reddit y Hacker News en web, teléfono y terminal, detrás de un inicio de sesión.',
-  p_loc: 'Ajustando un modelo local en una GPU de 8 GB', p_loc_d: 'Velocidad de decodificación ganada con llama.cpp sin perder calidad, y luego conectado a mis agentes.',
+  p_mcp: 'Mis propias herramientas MCP', p_mcp_d: 'Un servidor MCP en Python que da a Claude y a mis agentes herramientas de YouTube, Reddit y Hacker News en web, teléfono y terminal, detrás de un inicio de sesión.',
+  p_loc: 'Un modelo local más rápido en una GPU de 8 GB', p_loc_d: 'Velocidad ganada con llama.cpp sin dejar de pasar mis pruebas de calidad, y luego conectado a mis agentes.',
   also_title: 'También en GitHub',
   al2: '<strong><a href="https://github.com/Jtporter9/carthing-homelab-status">carthing-homelab-status</a>.</strong> Un Spotify Car Thing descontinuado convertido en panel de estado para mis servidores caseros.',
-  al3: '<strong><a href="https://github.com/Jtporter9/pixel-android-tv-launcher">pixel-android-tv-launcher</a>.</strong> Una pantalla de inicio de matriz de puntos de 20 KB para Android TV, en Java puro y sin librerías.',
+  al3: '<strong><a href="https://github.com/Jtporter9/pixel-android-tv-launcher">pixel-android-tv-launcher</a>.</strong> Una pantalla de inicio de matriz de puntos de 20 KB para Android TV, en Java puro y sin bibliotecas.',
   ai_next: '<span class="chip">En progreso</span> Wrenchbook, un asistente de manuales de servicio que cita la página exacta. Primero construí el conjunto de evaluación: un manual de prueba de 44 páginas generado a partir de 159 datos, con 30 preguntas ligadas a ellos.',
-  ai_next2: '<span class="chip">En progreso</span> Un modelo local entrenado con el material publicado de un médico local. El plan combina recuperación para datos con cita y ajuste fino en mi GPU de 8 GB, usando solo datos de entrenamiento con licencia comercial, y evalúa cada versión con un conjunto fijo de preguntas. Todavía no se ha ejecutado ningún entrenamiento.',
-  d_ppl: '2026 — Hoy',
+  ai_next2: '<span class="chip">En progreso</span> Un modelo local entrenado con el material publicado de un médico local. El plan combina recuperación para datos citados y ajuste fino en mi GPU de 8 GB, usando solo datos de entrenamiento con licencia para uso comercial, y evalúa cada versión con un conjunto fijo de preguntas. Todavía no se ha ejecutado ningún entrenamiento.',
+  d_ppl: '2026 a la fecha',
   j_ppl: 'Construí Pip, una recepcionista de voz con IA en una línea telefónica real, y dirijo un equipo autoalojado de agentes Hermes que ha fusionado más de 260 pull requests. Publiqué como código abierto la memoria que comparten.',
-  d_tsw: '2022 — Hoy',
   j_tsw: 'Reconstruí la Room Matrix (cargas de 30–90 s a 1–10 s), construí pantallas clave de reservación y fui el ingeniero de referencia en el diseño modernizado para empresas de resorts como Vidanta y Hyatt.',
   j_readeo: 'Contratado como líder. Dirigí un equipo de 7 ingenieros además de sprints y planeación, y ayudé a lanzar la app de Readeo en App Store y Google Play, construida con React Native.',
-  j_pfg: 'Desarrollé y mantuve temas de WordPress y gestioné los sitios en varios servicios de hosting, ayudé a crear la librería de diseño usada en toda esta empresa Fortune 250 y actualicé principal.com.',
+  j_pfg: 'Desarrollé y mantuve temas de WordPress y gestioné los sitios en varios servicios de hosting, ayudé a crear la biblioteca de diseño usada en toda esta empresa Fortune 250 y actualicé principal.com.',
   j_rmn: 'Ayudé a migrar Rx Saver de Angular a React/Redux y aumenté la cobertura de pruebas un 40%. Rx Saver fue adquirida después por GoodRx.',
   j_lm: 'Uno de los primeros cinco empleados. Creé la búsqueda de medicamentos mientras escribes y ayudé a construir un sistema que enviaba archivos por fax a farmacias y médicos, mientras las transacciones mensuales crecían de 7 mil a más de 50 mil.',
-  open: 'Disponible para trabajar · Remoto de preferencia', nav_contact: 'Contacto',
+  open: 'Disponible para puestos de producto con IA y full-stack, de preferencia remotos', nav_contact: 'Contacto',
   st1: 'Tiempo de carga de la Room Matrix', st2: 'Reconstrucción', st2v: '~2 meses', st3: 'Escala', st3v: 'Cientos de resorts',
   p_ppl_s: '8 días', p_ppl: 'El lanzamiento de Pixel Peak Labs, mi estudio', p_ppl_d: 'Del plan aprobado al sitio en vivo, para el estudio de software que fundé y dirijo.',
-  p_pip2_s: 'Nuevo', p_pip2: 'Pip, el primer producto de mi estudio', p_pip2_d: 'Una recepcionista de IA nueva, ya construida y funcionando. Contesta el teléfono de un negocio pequeño de día o de noche y agenda el trabajo.',
-  p_pd: 'PowDex: un pronóstico de nieve para Utah', p_pd_d: 'Menos error en el pronóstico del día siguiente, en pruebas, en la app gratuita de nieve a 15 días que diseñé, construí y mantengo.',
-  p_hw_s: 'En línea', p_hw_d: 'Proyecto personal: ayudé a construir el sitio web de un negocio de bienestar.', visit: 'Visitar el sitio →',
-  rm_more: 'Leer la historia de la Room Matrix →',
-  p_rm: 'Reconstruyendo la Room Matrix', p_rm_d: 'Tiempo de carga tras la reconstrucción, antes de 30–90 segundos, en cientos de resorts.',
-  ct_title: 'Construyamos algo juntos',
-  ct_body: 'Busco puestos de ingeniería de producto, full-stack o forward-deployed en empresas que construyen IA: modelos, agentes y las herramientas que los rodean. También me interesan puestos de frontend sénior y de líder de ingeniería. Idealmente remotos, con un equipo con el que pueda crecer a largo plazo. La forma más rápida de contactarme es por correo o LinkedIn.',
-  cv: 'Ver currículum completo →', resume: 'Currículum', more: 'Leer la historia →',
-  demo_title: 'La Room Matrix', sample: 'Datos de ejemplo',
-  demo_intro: 'Una versión mínima del tablero que reconstruí. Arrastra una estancia o un bloqueo de mantenimiento a otra habitación o noche. Los traslapes se rechazan, igual que en la versión real.',
-  p_lm: 'De empleado #5 a la adquisición', p_lm_d: 'Transacciones mensuales en LowestMed antes de que RetailMeNot la comprara.',
-  p_rx: 'Reescribiendo Rx Saver en React', p_rx_d: 'Cobertura de pruebas del frontend tras migrar de Angular a React.',
-  p_rd: 'Liderando un equipo hasta las tiendas de apps', p_rd_d: 'Ingenieros que dirigí para lanzar Readeo en iOS y Android.'
+  p_pd: 'PowDex: un pronóstico de nieve para Utah', p_pd_d: 'Menor error en el pronóstico del día siguiente, en pruebas, para la app gratuita de nieve a 15 días que diseñé, construí y mantengo.',
+  p_hw_s: 'En línea', p_hw_d: 'Proyecto personal: ayudé a construir el sitio web de un negocio de bienestar.',
+  rm_more: 'Leer la historia de la Room Matrix',
+  p_rm: 'Cómo reconstruí la Room Matrix', p_rm_d: 'Tiempo de carga tras la reconstrucción, antes de 30–90 segundos, en cientos de resorts.',
+  ct_title: 'Busco mi próximo equipo',
+  ct_body: 'Busco puestos de ingeniería de producto, full-stack o forward-deployed en empresas que construyen IA: modelos, agentes y las herramientas que los rodean. También me interesan puestos de frontend sénior y de líder de ingeniería. Idealmente remotos y a largo plazo. La forma más rápida de contactarme es por correo o LinkedIn.',
+  cv: 'Ver currículum completo', resume: 'Currículum',
+  p_lm: 'De los primeros cinco empleados a la adquisición', p_lm_d: 'Transacciones mensuales en LowestMed antes de que RetailMeNot la comprara.',
+  p_rx: 'Rx Saver reescrito en React', p_rx_d: 'Más cobertura de pruebas unitarias tras migrar el frontend de Angular a React.',
+  p_rd: 'Un equipo, dos tiendas de apps', p_rd_d: 'Ingenieros que dirigí para lanzar Readeo en iOS y Android.'
 };
 const EN = {}; document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] ??= el.innerHTML; });
 let lang = 'en';
-const T = { en: { moved: (g, r, n) => `Moved ${g} to room ${r}, nights ${n}.`, clash: (g, o) => `Can’t drop ${g} there. It overlaps ${o}.`, out: g => `${g} doesn’t fit in that window.`, hint: 'Drag any stay.' },
-            es: { moved: (g, r, n) => `${g} movido a la habitación ${r}, noches ${n}.`, clash: (g, o) => `No se puede soltar ${g} ahí. Se traslapa con ${o}.`, out: g => `${g} no cabe en ese rango.`, hint: 'Arrastra cualquier estancia.' } };
+const fine = matchMedia('(pointer: fine)').matches;
+const TITLE = { en: document.title, es: 'JT Porter | Ingeniero de software sénior: React, TypeScript, agentes de IA' };
+const T = { en: { moved: (g, r, n) => `Moved ${g} to room ${r}, nights ${n}.`, clash: (g, o) => `Can’t drop ${g} there. It overlaps ${o}.`, out: g => `${g} doesn’t fit in that window.`, hint: fine ? 'Drag any stay, or select one and use the arrow keys.' : 'Drag any stay to another night or room.', label: (g, r, a, b) => `${g}, room ${r}, nights ${a} to ${b}` },
+            es: { moved: (g, r, n) => `${g} movido a la habitación ${r}, noches ${n}.`, clash: (g, o) => `No se puede soltar ${g} ahí. Se traslapa con ${o}.`, out: g => `${g} no cabe en ese rango.`, hint: fine ? 'Arrastra una estancia, o selecciona una y usa las flechas.' : 'Arrastra una estancia a otra noche o habitación.', label: (g, r, a, b) => `${g}, habitación ${r}, noches ${a} a ${b}` } };
 function setLang(l) {
-  lang = l; document.documentElement.lang = l;
+  lang = l; document.documentElement.lang = l; document.title = TITLE[l];
   document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.innerHTML = (l === 'es' ? ES[k] : EN[k]) ?? EN[k]; });
   document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en');
   document.getElementById('lang-es').setAttribute('aria-pressed', l === 'es');
   renderHead(); say(T[lang].hint);
   stays.forEach((st, i) => { if (st.m) els[i].textContent = l === 'es' ? 'Mantenimiento' : 'Maintenance'; });
+  layout();
   try { localStorage.setItem('jt-lang', l); } catch (e) {}
 }
 document.getElementById('lang-en').onclick = () => setLang('en');
@@ -140,16 +153,16 @@ function say(msg, err) { statusEl.textContent = msg; statusEl.classList.toggle('
 function renderHead() {
   const base = new Date(2026, 9, 14);
   const fmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-MX' : 'en-US', { weekday: 'short', day: 'numeric' });
-  document.getElementById('rooms').innerHTML = ROOMS.map(r => `<span><b>${r.n}</b>${r[lang]}</span>`).join('');
+  document.getElementById('rooms').innerHTML = ROOMS.map(r => `<span><b>${r.n}</b><i>${r[lang]}</i></span>`).join('');
   document.getElementById('days').innerHTML = Array.from({ length: NIGHTS }, (_, i) => `<span>${fmt.format(new Date(base.getTime() + i * 864e5))}</span>`).join('');
 }
 lanes.innerHTML = ROOMS.map(() => '<div class="lane"></div>').join('');
 const els = stays.map((st, i) => {
-  const el = document.createElement('div'); el.className = st.m ? 'res maint' : 'res'; el.textContent = st.m ? st.g : `${st.g}:${st.id}`; el.tabIndex = 0;
+  const el = document.createElement('div'); el.className = st.m ? 'res maint' : 'res'; el.innerHTML = st.m ? st.g : `${st.g}<i>:${st.id}</i>`; el.tabIndex = 0;
   el.setAttribute('role', 'button'); el.dataset.i = i; if (st.m) el.dataset.i18nName = '1'; lanes.appendChild(el); return el;
 });
-function place(el, r, s, n) { el.style.left = `calc(${(s / NIGHTS) * 100}% + 3px)`; el.style.width = `calc(${(n / NIGHTS) * 100}% - 6px)`; el.style.top = `calc(${r} * var(--rowh))`; }
-function layout() { stays.forEach((st, i) => { place(els[i], st.r, st.s, st.n); els[i].setAttribute('aria-label', `${nm(st)}, room ${ROOMS[st.r].n}, nights ${st.s + 1}–${st.s + st.n}`); }); }
+function place(el, r, s, n) { el.style.width = `calc(${(n / NIGHTS) * 100}% - 6px)`; el.style.transform = `translate(calc((100% + 6px) * ${s / n} + 3px), calc(${r} * var(--rowh)))`; }
+function layout() { stays.forEach((st, i) => { place(els[i], st.r, st.s, st.n); els[i].setAttribute('aria-label', T[lang].label(nm(st), ROOMS[st.r].n, st.s + 1, st.s + st.n)); }); }
 function clash(i, r, s) { const n = stays[i].n; return stays.find((o, j) => j !== i && o.r === r && s < o.s + o.n && o.s < s + n); }
 
 let drag = null;
@@ -163,7 +176,7 @@ lanes.addEventListener('pointermove', e => {
   if (!drag) return;
   const { box, i, el } = drag, colW = box.width / NIGHTS, rowH = box.height / ROOMS.length;
   const x = e.clientX - box.left - drag.ox, y = e.clientY - box.top - drag.oy;
-  el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.style.transform = `translate(${x}px, ${y}px)`;
   drag.s = Math.round(x / colW); drag.r = Math.max(0, Math.min(ROOMS.length - 1, Math.round(y / rowH)));
   const bad = drag.s < 0 || drag.s + stays[i].n > NIGHTS || clash(i, drag.r, drag.s);
   el.classList.toggle('bad', !!bad);
@@ -181,6 +194,7 @@ lanes.addEventListener('pointerup', drop); lanes.addEventListener('pointercancel
 // keyboard: arrows move the focused stay
 lanes.addEventListener('keydown', e => {
   const el = e.target.closest('.res'); if (!el) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(document.getElementById('board-help').textContent); return; }
   const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!d) return;
   e.preventDefault(); const i = +el.dataset.i, st = stays[i];
   drag = { i, el, r: Math.max(0, Math.min(ROOMS.length - 1, st.r + d[0])), s: st.s + d[1] }; drop(); el.focus();

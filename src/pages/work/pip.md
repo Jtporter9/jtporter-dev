@@ -8,10 +8,13 @@ summary: I built a voice agent that answers a real phone line for small business
 role: Founder and engineer
 stack: Python, Pipecat, Twilio, Deepgram, Claude Haiku, Speechify, Cloudflare Workers
 result: Live on a real phone number
+published: "2026-12-17"
+updated: "2026-12-24"
+description: "How I built Pip, a voice AI agent that answers a real phone line and books appointments, and tested seven models to pick its brain."
 ---
 
 <figure>
-  <img src="/work/pip/hero.webp" width="1760" height="1118" alt="Pip product page with the headline Your phone rings. Pip picks up, beside a phone showing a sample call that ends in a booking" />
+  <img src="/work/pip/hero.webp" srcset="/work/pip/hero-800.webp 800w, /work/pip/hero-1200.webp 1200w, /work/pip/hero.webp 1760w" sizes="(max-width: 46rem) 92vw, 44rem" width="1760" height="1118" alt="Pip product page with the headline Your phone rings. Pip picks up, beside a phone showing a sample call that ends in a booking" />
   <figcaption>The Pip product page, with a sample call.</figcaption>
 </figure>
 
@@ -32,7 +35,7 @@ Pip is a streaming voice pipeline built on **Pipecat**. A call comes in through 
 - **177 tests** cover the booking logic, profiles, and call flow.
 
 <figure>
-  <img src="/work/pip/demo.webp" width="1760" height="776" loading="lazy" alt="Sample Pip call about a leaking sink next to the booking recap with customer, job, address and time" />
+  <img src="/work/pip/demo.webp" srcset="/work/pip/demo-800.webp 800w, /work/pip/demo-1200.webp 1200w, /work/pip/demo.webp 1760w" sizes="(max-width: 46rem) 92vw, 44rem" width="1760" height="776" loading="lazy" alt="Sample Pip call about a leaking sink next to the booking recap with customer, job, address and time" />
   <figcaption>Sample screens: a call on the left, and the booking recap the shop gets on the right.</figcaption>
 </figure>
 

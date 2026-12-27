@@ -8,6 +8,8 @@ summary: I wrote a small MCP server that gives Claude and my agents research too
 role: Designer and builder
 stack: Python, FastMCP, yt-dlp, Docker, Tailscale, Cloudflare Tunnel and Access (OAuth)
 result: Six tools in daily use, public on GitHub
+published: "2026-12-17"
+updated: "2026-12-17"
 ---
 
 ## The problem

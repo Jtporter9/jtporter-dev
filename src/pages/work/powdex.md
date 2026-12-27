@@ -7,10 +7,12 @@ summary: PowDex is a free 15-day snow forecast for Utah ski resorts. I designed 
 role: Design, frontend, data and hosting
 stack: Next.js, TypeScript, Tailwind, Python, Postgres
 result: 17% smaller next-day miss in testing
+published: "2026-12-24"
+updated: "2026-12-24"
 ---
 
 <figure>
-  <img src="/work/powdex/forecast.webp" width="1784" height="1774" alt="PowDex chart for Alta showing 10 days of measured snow and 15 days of forecast snow, with the hour blocks for Friday, Dec 25 below it" />
+  <img src="/work/powdex/forecast.webp" srcset="/work/powdex/forecast-800.webp 800w, /work/powdex/forecast-1200.webp 1200w, /work/powdex/forecast.webp 1784w" sizes="(max-width: 46rem) 92vw, 44rem" width="1784" height="1774" alt="PowDex chart for Alta showing 10 days of measured snow and 15 days of forecast snow, with the hour blocks for Friday, Dec 25 below it" />
   <figcaption>Alta on Dec 24, 2026: measured snow on the left, the forecast on the right. Dashed bars are the less certain days.</figcaption>
 </figure>
 

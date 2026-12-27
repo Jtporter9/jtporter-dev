@@ -7,6 +7,9 @@ summary: I rebuilt the Room Matrix, the drag-and-drop board resort companies lik
 role: Senior software engineer
 stack: React, Redux, TypeScript, Axios, C# / .NET
 result: 30–90s → 1–10s load times
+published: "2026-11-04"
+updated: "2026-11-04"
+description: "How I rebuilt a drag-and-drop room board for resort companies in React and cut its load time from 30–90 seconds to 1–10 seconds."
 ---
 
 ## The problem
@@ -23,7 +26,7 @@ Over about **two months**, I rebuilt the board in React, Redux, and TypeScript o
 - **Added drag-and-drop.** Staff can now assign reservations to rooms, move dates, and block rooms for maintenance directly on the board, with validation that stops overlapping stays.
 - **Fixed the display bugs** that made the old board hard to trust, across thousands of rooms.
 
-You can try a small version with sample data on the [homepage](/#now).
+You can try a small version with sample data on the [homepage](/#top).
 
 ## The result
 

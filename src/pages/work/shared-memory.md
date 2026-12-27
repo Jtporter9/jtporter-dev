@@ -8,6 +8,8 @@ summary: I built a self-hosted memory that every AI I use reads and writes the s
 role: Designer and builder
 stack: MCP, Basic Memory, Docker, Proxmox, Tailscale, Cloudflare Tunnel and Access, git, gitleaks
 result: Public on GitHub, MIT license
+published: "2026-12-17"
+updated: "2026-12-17"
 ---
 
 ## The problem
@@ -38,7 +40,7 @@ Memory that only grows gets worse. Each night a job I call Acclimatize reads the
 
 I published the setup as [agent-memory-stack](https://github.com/Jtporter9/agent-memory-stack): the server config, the backup and scan scripts, the nightly job, the agent rules, and a build guide written so an AI agent can follow it step by step.
 
-I also published [mcp-toolbox](https://github.com/Jtporter9/mcp-toolbox), a small Python MCP server that gives my agents research tools (YouTube transcripts, Hacker News, Reddit) and a gateway for private backends. A new tool shows up in every connected client without changing anything on the client. It has [its own write-up](/work/mcp-toolbox).
+I also published [mcp-toolbox](https://github.com/Jtporter9/mcp-toolbox), a small Python MCP server that gives my agents research tools (YouTube transcripts, Hacker News, Reddit) and a gateway for private backends. A new tool shows up in every connected client without changing anything on the client. It has [its own write-up](/work/mcp-toolbox/).
 
 ## What I learned
 

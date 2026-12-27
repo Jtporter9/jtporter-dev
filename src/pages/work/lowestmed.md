@@ -1,12 +1,14 @@
 ---
 layout: ../../layouts/CaseStudy.astro
-title: "Employee #5 to acquisition"
+title: "From the first five employees to acquisition"
 company: LowestMed
 years: 2016–2018
-summary: As one of five initial employees, I helped a prescription-discount startup grow from 7,000 to 50,000+ monthly transactions and get acquired by RetailMeNot.
+summary: As one of the first five employees, I helped a prescription-discount startup grow from 7,000 to 50,000+ monthly transactions and get acquired by RetailMeNot.
 role: Full-stack engineer (1 of 2 developers)
 stack: Angular, .NET / C#, SQL, WordPress
 result: 7x growth, acquired Mar 2018
+published: "2026-10-14"
+updated: "2026-12-27"
 ---
 
 ## The problem

@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/CaseStudy.astro
-title: Tuning a local model on an 8 GB GPU
+title: A faster local model on an 8 GB GPU
 company: Home lab
 years: 2026
 back: /#ai
@@ -8,6 +8,8 @@ summary: I got a 13 GB model running well on a gaming PC with 8 GB of video memo
 role: Engineer
 stack: llama.cpp, GGUF quantization, CUDA, PowerShell, Python
 result: 13.8 → 19.4 tokens per second
+published: "2026-12-17"
+updated: "2026-12-27"
 ---
 
 ## The goal
@@ -34,7 +36,7 @@ The gain came from choosing which layers run on the GPU and shrinking the batch 
 - A draft-model speed-up (DSpark) ran slower, at 9.5 tokens per second, because only 21% of its guesses were accepted.
 - Filling the video memory to 95% froze the whole PC.
 
-I also measured why it tops out. Decode is limited by how fast system memory can be read, which puts the ceiling near 24 tokens per second on this machine. The tuned setup reaches about 79% of that.
+I also measured why it tops out. Decode is limited by how fast system memory can be read, which puts the ceiling near 24 tokens per second on this machine. The tuned setup reaches about 80% of that.
 
 ## Putting it to work
 

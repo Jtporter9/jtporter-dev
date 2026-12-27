@@ -7,6 +7,8 @@ summary: Readeo hired me to lead engineering. I ran a seven-person team and help
 role: Engineering team lead
 stack: React Native, React, Redux, Node.js
 result: Launched on App Store & Google Play
+published: "2026-10-14"
+updated: "2026-12-17"
 ---
 
 ## The product
