@@ -7,10 +7,10 @@ export const profile = {
   email: 'jtporter9@gmail.com',
   github: 'https://github.com/jtporter9',
   linkedin: 'https://linkedin.com/in/jtporter9',
-  tagline: 'Ten years of product UI people rely on. Now building AI agents, voice AI, and the tools around them.',
+  tagline: 'Software and AI engineer. I build product UI people rely on, AI agents, voice AI, and the tools around them.',
   summary:
     'Senior full-stack engineer, frontend-leaning, with 10 years building React and TypeScript products. ' +
-    'Since November 2026 I’ve built and run AI systems full time: ' +
+    'I build and run AI systems full time: ' +
     'a voice agent on a live phone line, a self-hosted team of Hermes agents with 260+ merged pull requests, ' +
     'self-hosted MCP servers for agent memory and tools, and a local model I sped up by 41%. Former lead of a 7-person team. Fluent Spanish.',
   openTo:

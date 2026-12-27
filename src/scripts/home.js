@@ -55,13 +55,13 @@ document.querySelectorAll('.nav a:first-child, .jump a:first-child').forEach(a =
 
 /* ---------- i18n ---------- */
 const ES = {
-  hero_h: 'Interfaces de producto rápidas. Y ahora, agentes de IA.',
+  hero_h: 'Interfaces rápidas.<br> Agentes de IA que entregan.',
   hero_p: 'Ingeniero full-stack sénior, con más peso en frontend. Arrastra una estancia: es una versión pequeña del tablero que reconstruí para empresas de resorts como Vidanta y Hyatt, donde la carga bajó de 30–90 segundos a 1–10.',
   hs1v: '10 años', hs1: 'creando productos con React y TypeScript', hs2: 'pull requests fusionados por mi equipo de agentes', hs3: 'ingenieros en el equipo que dirigí',
   nav_top: 'Prueba el tablero', nav_top_s: 'Tablero', email_me: 'Escríbeme', now_page: 'Ahora', at: 'en',
   board_name: 'Tablero de habitaciones con estancias de ejemplo', board_help: 'Enfoca una estancia y usa las flechas del teclado para moverla a otra noche o habitación.',
   t_ppl: 'Fundador e ingeniero de IA', t_tsw: 'Ingeniero de Software Sénior', t_rd: 'Líder del equipo de ingeniería', t_pfg: 'Ingeniero de Software', t_rmn: 'Ingeniero de Software', t_lm: 'Ingeniero full-stack',
-  role: 'Ingeniero de Software Sénior',
+  role: 'Ingeniero Sénior de Software e IA',
   nav_about: 'Sobre mí', nav_ai: 'Trabajo con IA', nav_exp: 'Experiencia',
   nav_now: 'TimeShareWare', nav_work: 'Proyectos',
   hint_photo: 'Arrástrame. Me ajusto a la cuadrícula.',
@@ -78,7 +78,7 @@ const ES = {
   about1: 'Antes de eso pasé cuatro años como ingeniero sénior en <strong>TimeShareWare</strong>, donde reconstruí la <strong>Room Matrix</strong>, el tablero de arrastrar y soltar que empresas de resorts como Vidanta y Hyatt usan para gestionar miles de habitaciones, y reduje su tiempo de carga de hasta 90 segundos a 10 o menos. Es el tipo de interfaz que me encanta: densa, rápida y difícil de hacer bien.',
   about2: 'Antes dirigí un equipo de siete en <strong>Readeo</strong> para lanzar una app de lectura familiar, y fui uno de los primeros cinco empleados de <strong>LowestMed</strong>, que creció 7 veces y fue adquirida por RetailMeNot.',
   about3: 'Trabajo principalmente con React y TypeScript, uso Claude Code a diario y con gusto resuelvo problemas en inglés o en español. También llevo años creando temas de WordPress en PHP y alojando y administrando los sitios donde funcionan. Busco un equipo a largo plazo, idealmente uno que construya productos o herramientas de IA, donde pueda seguir programando y ayudar a definir las decisiones de arquitectura y diseño que mejoran un producto.',
-  about_ai: 'Desde noviembre construyo sistemas de IA de tiempo completo en mi propio estudio, <strong>Pixel Peak Labs</strong>: una recepcionista de voz que contesta una línea telefónica real, un equipo de <strong>agentes Hermes</strong> que planea, construye y revisa código a través de GitHub, y la memoria y las herramientas MCP que construí para ellos. Pruebo antes de elegir. Siete modelos y cinco voces pasaron por pruebas comparativas antes de que Pip tuviera su cerebro y su voz.',
+  about_ai: 'Construyo sistemas de IA de tiempo completo en mi propio estudio, <strong>Pixel Peak Labs</strong>: una recepcionista de voz que contesta una línea telefónica real, un equipo de <strong>agentes Hermes</strong> que planea, construye y revisa código a través de GitHub, y la memoria y las herramientas MCP que construí para ellos. Pruebo antes de elegir. Siete modelos y cinco voces pasaron por pruebas comparativas antes de que Pip tuviera su cerebro y su voz.',
   ai_meta: 'Pixel Peak Labs, noviembre de 2026 a la fecha',
   ai_title: 'Construir con agentes, voz y modelos locales',
   ai_lede: 'Después de TimeShareWare abrí mi propio estudio para trabajar en IA de tiempo completo. Todo esto ya está construido y funciona hoy: un agente de voz en un número telefónico real, un equipo de agentes que publica el sitio de mi estudio, la memoria y las herramientas que comparten y un modelo local rápido en una PC para juegos.',
@@ -101,7 +101,7 @@ const ES = {
   j_pfg: 'Desarrollé y mantuve temas de WordPress y gestioné los sitios en varios servicios de hosting, ayudé a crear la biblioteca de diseño usada en toda esta empresa Fortune 250 y actualicé principal.com.',
   j_rmn: 'Ayudé a migrar Rx Saver de Angular a React/Redux y aumenté la cobertura de pruebas un 40%. Rx Saver fue adquirida después por GoodRx.',
   j_lm: 'Uno de los primeros cinco empleados. Creé la búsqueda de medicamentos mientras escribes y ayudé a construir un sistema que enviaba archivos por fax a farmacias y médicos, mientras las transacciones mensuales crecían de 7 mil a más de 50 mil.',
-  tenure: '10 años en software, ahora también ingeniero de IA', nav_contact: 'Contacto',
+  tenure: '10 años de experiencia', nav_contact: 'Contacto',
   st1: 'Tiempo de carga de la Room Matrix', st2: 'Reconstrucción', st2v: '~2 meses', st3: 'Escala', st3v: 'Cientos de resorts',
   p_ppl_s: '8 días', p_ppl: 'El lanzamiento de Pixel Peak Labs, mi estudio', p_ppl_d: 'Del plan aprobado al sitio en vivo, para el estudio de software que fundé y dirijo.',
   p_pd: 'PowDex: un pronóstico de nieve para Utah', p_pd_d: 'Menor error en el pronóstico del día siguiente, en pruebas, para la app gratuita de nieve a 15 días que diseñé, construí y mantengo.',
