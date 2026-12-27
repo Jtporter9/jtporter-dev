@@ -45,6 +45,7 @@ export const experience: Job[] = [
       'Built Pip, a voice AI receptionist that answers a live phone line and books appointments: a Pipecat pipeline (Twilio, Deepgram, Claude Haiku, Speechify) with booking tools, per-business profiles, call caps, and 177 tests.',
       'Chose Pip’s model and voice by measurement: a 7-model bake-off over 17 call scenarios (Haiku at ~97% accuracy for about 1/20 of Sonnet’s cost per call) and a 5-provider test of time to first audio.',
       'Run a self-hosted team of Hermes agents (planner, builder, QA) that ships pixelpeaklabs.dev (TypeScript on Cloudflare Workers) through GitHub: 260+ merged pull requests, a rule-based gate for risky changes, and models routed by job.',
+      'Contribute to Hermes Desktop (Electron, React): four open pull requests, one drag-and-drop feature and three bug fixes.',
       'Open-sourced the memory my agents share (agent-memory-stack): a self-hosted MCP server with a nightly job that proposes edits as pull requests, 15-minute git snapshots, and a secret scan before every commit.',
       'Built and open-sourced mcp-toolbox, a Python MCP server that gives Claude and my agents research tools on web and phone.',
       'Tuned a local model (llama.cpp, OpenAI-compatible API) on an 8 GB GPU from 13.8 to 19.4 tokens/sec with quality gates held.',
@@ -166,6 +167,7 @@ export const now = {
   items: [
     'Looking for my next long-term role at a company building AI: product, full-stack, or forward-deployed engineering, ideally remote.',
     'Running Pixel Peak Labs, where a team of Hermes agents plans, builds, and reviews the work and I approve what ships.',
+    'Contributing to Hermes Desktop, the app for the open source agent I run every day. Four pull requests are in review.',
     'Getting Pip, my voice AI receptionist, in front of local businesses.',
     'Building Wrenchbook, a service-manual assistant that cites the exact page. The eval set came first: a 44-page test manual generated from 159 facts, with 30 questions tied to them.',
     'Planning a local model trained on a local doctor’s published material: retrieval for cited facts plus fine-tuning on my 8 GB GPU. I’m waiting on his answers before the first training run.',

@@ -71,6 +71,7 @@ const ES = {
   as1: 'Pull requests fusionados por mis agentes', as2: 'Modelos probados para elegir el cerebro de Pip', as3: 'Velocidad del modelo local en una GPU de 8 GB',
   p_pip_s: 'En vivo', p_pip: 'Pip, una recepcionista de voz con IA', p_pip_d: 'Contesta una línea telefónica real y agenda citas. Construida sobre Pipecat con Claude Haiku, elegido tras comparar 7 modelos.',
   p_team: 'Un equipo de agentes que publica código real', p_team_d: 'Pull requests fusionados por tres agentes Hermes autoalojados que planean, construyen y revisan a través de GitHub. Yo apruebo lo que se publica.',
+  p_hd: 'Contribuyo a Hermes Desktop', p_hd_d: 'Arrastrar y soltar para archivar chats y tres correcciones de errores, ahora en revisión, para el agente de código abierto que uso todos los días.',
   p_mem: 'Una sola memoria para todos los agentes', p_mem_d: 'Una memoria MCP autoalojada que Claude, Hermes y otros agentes leen y escriben. Código abierto, con una tarea nocturna de limpieza.',
   p_mcp: 'Construyendo mis propias herramientas MCP', p_mcp_d: 'Un servidor MCP en Python que da a Claude y a mis agentes herramientas de YouTube, Reddit y Hacker News en web, teléfono y terminal, detrás de un inicio de sesión.',
   p_loc: 'Ajustando un modelo local en una GPU de 8 GB', p_loc_d: 'Velocidad de decodificación ganada con llama.cpp sin perder calidad, y luego conectado a mis agentes.',
