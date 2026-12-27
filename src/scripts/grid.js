@@ -3,7 +3,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- cursor-lit room grid ---------- */
 const cv = document.getElementById('grid'), ctx = cv.getContext('2d');
-const S = 32; let W = 0, H = 0, mx = -999, my = -999, dpr = 1, raf = 0;
+const S = 32; let W = 0, H = 0, mx = -999, my = -999, dpr = 1, raf = 0, wave = null;
 const rgb = () => getComputedStyle(document.documentElement).getPropertyValue('--cell').trim();
 const line = () => getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
 function size() { dpr = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; draw(); }
@@ -18,6 +18,20 @@ function draw() {
     const f = window.__foot, fx0 = Math.floor(f.left / S), fx1 = Math.ceil(f.right / S), fy0 = Math.floor(f.top / S), fy1 = Math.ceil(f.bottom / S);
     ctx.fillStyle = `rgba(${c}, 0.14)`;
     for (let gx = fx0; gx < fx1; gx++) for (let gy = fy0; gy < fy1; gy++) ctx.fillRect(gx * S + 2, gy * S + 2, S - 3, S - 3);
+  }
+  if (wave) {
+    // opening wave: a ring of rooms lights outward from the mark, then fades
+    const p = (performance.now() - wave.t) / 650, far = Math.min(Math.hypot(W, H), 1100), r = p * far, band = 150;
+    if (p >= 1) wave = null; else {
+      const x0 = Math.floor((wave.x - r - band) / S), x1 = Math.ceil((wave.x + r + band) / S), y0 = Math.floor((wave.y - r - band) / S), y1 = Math.ceil((wave.y + r + band) / S);
+      for (let gx = Math.max(0, x0); gx <= Math.min(W / S, x1); gx++) for (let gy = Math.max(0, y0); gy <= Math.min(H / S, y1); gy++) {
+        const d = Math.abs(Math.hypot(gx * S + S / 2 - wave.x, gy * S + S / 2 - wave.y) - r);
+        if (d > band) continue;
+        const booked = ((gx * 73856093) ^ (gy * 19349663)) % 5 === 0;
+        ctx.fillStyle = `rgba(${c}, ${(1 - d / band) * (1 - p) * (booked ? 0.6 : 0.1)})`; ctx.fillRect(gx * S + 2, gy * S + 2, S - 3, S - 3);
+      }
+      raf = requestAnimationFrame(draw);
+    }
   }
   if (mx < -100) return;
   const x0 = Math.floor((mx - R) / S), x1 = Math.ceil((mx + R) / S), y0 = Math.floor((my - R) / S), y1 = Math.ceil((my + R) / S);
@@ -34,5 +48,6 @@ addEventListener('resize', size);
 if (!reduce) addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(draw); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
 size();
+window.__wave = (x, y) => { if (reduce) return; wave = { x, y, t: performance.now() }; if (!raf) raf = requestAnimationFrame(draw); };
 window.__redraw = () => { if (!raf) raf = requestAnimationFrame(draw); };
 export const CELL = S;

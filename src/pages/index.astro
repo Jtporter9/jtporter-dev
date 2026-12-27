@@ -6,18 +6,18 @@ import '../styles/home.css';
 ---
 
 <Base home>
-<script is:inline>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('intro-on');</script>
-<div class="intro" id="intro" aria-hidden="true"><span class="logo">&lt;JT<span>/</span>&gt;</span></div>
 <div class="shell">
   <header class="id">
-    <a class="logo" id="logo" href="/" aria-label="JT Porter, home">&lt;JT<span>/</span>&gt;</a>
+    <a class="logo" id="logo" href="/" aria-label="JT Porter, home"><svg class="mk" viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(4,0)"><rect class="bar" x="60" y="46" width="172" height="40" rx="9"/><rect x="126" y="94" width="40" height="116"/><path d="M60,94 h40 v72 a44,44 0 0 1 -44,44 h-18 v-40 h18 a4,4 0 0 0 4,-4 Z"/></g></svg></a>
     <figure class="portrait" id="portrait" tabindex="0" role="img" aria-label="JT Porter leaning against a cinderblock wall, smiling, in a white tee and jeans. Drag to move; it snaps to the grid. Arrow keys move it, Escape puts it back."><Image src={portrait} alt="" widths={[240, 480]} sizes="10rem" loading="eager" draggable="false" /></figure>
     <p class="drag-hint" id="drag-hint" data-i18n="hint_photo">Drag me. I snap to the grid.</p>
     <h1>JT Porter</h1>
     <p class="role" data-i18n="role">Senior Software Engineer</p>
-    <p class="open"><span class="dot" aria-hidden="true"></span><span data-i18n="open">Open to work · Remote preferred</span></p>
+    <p class="open"><span class="dot" aria-hidden="true"></span><span data-i18n="open">Open to work, remote preferred</span></p>
     <p class="pitch" data-i18n="pitch">Ten years of product UI people can grab, drag, and rely on. Now building AI agents, voice AI, and the tools around them.</p>
+    <p class="acts"><a class="btn" href="/resume">Resume</a><a class="btn ghost" href="mailto:jtporter9@gmail.com">Email me</a></p>
     <ul class="nav">
+      <li><a href="#top">Try the board</a></li>
       <li><a href="#about" data-i18n="nav_about">About</a></li>
       <li><a href="#ai" data-i18n="nav_ai">AI work</a></li>
       <li><a href="#now" data-i18n="nav_now">TimeShareWare</a></li>
@@ -39,6 +39,25 @@ import '../styles/home.css';
   </header>
 
   <main class="story" id="main">
+    <section id="top" class="hero">
+      <h2 class="hero-h">Fast product UI. Now AI agents too.</h2>
+      <p class="hero-p">Senior full-stack engineer, frontend-leaning. Drag a stay below: it’s a small version of the board I rebuilt for resort companies like Vidanta and Hyatt, where loads went from 30–90 seconds to 1–10.</p>
+      <div class="board-wrap">
+        <div class="board" id="board">
+          <div></div>
+          <div class="days" id="days"></div>
+          <div class="rooms" id="rooms"></div>
+          <div class="lanes" id="lanes"></div>
+        </div>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="stats hero-stats">
+        <div><dd>10 years</dd><dt>building React and TypeScript products</dt></div>
+        <div><dd>260+</dd><dt>pull requests merged by my agent team</dt></div>
+        <div><dd>7</dd><dt>engineers on the team I led</dt></div>
+      </dl>
+    </section>
+
     <section id="about" class="about">
       <h2 class="label" data-i18n="nav_about">About</h2>
         <p data-i18n="about_ai">Since November I’ve been building AI systems full time at my own studio, <strong>Pixel Peak Labs</strong>: a voice receptionist that answers a real phone line, a team of <strong>Hermes agents</strong> that plans, builds, and reviews code through GitHub, and the memory and MCP tools I built for them. I test before I choose. Seven models and five voices went through bake-offs before Pip got its brain and its voice.</p>
@@ -49,7 +68,7 @@ import '../styles/home.css';
 
     <section id="ai" class="feature">
       <h2 class="label" data-i18n="nav_ai">AI work</h2>
-      <p class="feature-meta" data-i18n="ai_meta">Now · Pixel Peak Labs · Nov 2026 — Today</p>
+      <p class="feature-meta" data-i18n="ai_meta">Pixel Peak Labs, November 2026 to today</p>
       <h2 class="big" data-i18n="ai_title">Two months of building with agents, voice, and local models</h2>
       <p class="lede" data-i18n="ai_lede">After TimeShareWare I started my own studio and went all in on AI engineering. Everything here is built and working today: a voice agent on a real phone number, a team of agents that ships my studio’s site, the memory and MCP tools they share, and a local model tuned on a gaming PC.</p>
 
@@ -79,7 +98,7 @@ import '../styles/home.css';
 
     <section id="now" class="feature">
       <h2 class="label" data-i18n="nav_now">TimeShareWare</h2>
-      <p class="feature-meta" data-i18n="tsw_meta">Senior Software Engineer · 2022 — 2026</p>
+      <p class="feature-meta" data-i18n="tsw_meta">Senior software engineer, 2022 to 2026</p>
       <h2 class="big" data-i18n="tsw_title">Building the tools resorts run on</h2>
       <p class="lede" data-i18n="tsw_lede">TimeShareWare makes the platform that 7–10 resort companies, including Vidanta and Hyatt, use to run hundreds of resorts. On a UI team of about seven, I built in React, Redux, and TypeScript on a C# / .NET backend, reviewed code, ran releases, and was the go-to engineer for design and styling.</p>
 
@@ -88,21 +107,6 @@ import '../styles/home.css';
         <div><dt data-i18n="st2">Rebuild</dt><dd data-i18n="st2v">~2 months</dd></div>
         <div><dt data-i18n="st3">Scale</dt><dd data-i18n="st3v">100s of resorts</dd></div>
       </dl>
-
-      <div class="demo-head">
-        <h3 class="sub" data-i18n="demo_title">The Room Matrix</h3>
-        <span class="chip" data-i18n="sample">Sample data</span>
-      </div>
-      <p class="demo-intro" data-i18n="demo_intro">A tiny version of the board I rebuilt. Drag a stay or a maintenance block to another room or night. Overlaps are rejected, just like the real thing.</p>
-      <div class="board-wrap">
-        <div class="board" id="board">
-          <div></div>
-          <div class="days" id="days"></div>
-          <div class="rooms" id="rooms"></div>
-          <div class="lanes" id="lanes"></div>
-        </div>
-      </div>
-      <p class="status" id="status" aria-live="polite"></p>
 
       <ul class="built">
         <li><span data-i18n="b1"><strong>Rebuilt the Room Matrix with drag-and-drop.</strong> Staff assign reservations to rooms, move dates, and block rooms for maintenance right on the board.</span></li>
@@ -122,49 +126,49 @@ import '../styles/home.css';
       <h2 class="label" data-i18n="nav_exp">Experience</h2>
       <ol class="jobs">
         <li class="job current">
-          <div class="when" data-i18n="d_ppl">2026 — Today</div>
+          <div class="when" data-i18n="d_ppl">2026 to today</div>
           <div>
-            <h3>Founder &amp; AI Engineer <span>· Pixel Peak Labs</span></h3>
+            <h3>Founder &amp; AI Engineer <span>at Pixel Peak Labs</span></h3>
             <p data-i18n="j_ppl">Built Pip, a voice AI receptionist on a live phone line, and run a self-hosted team of Hermes agents that has merged 260+ pull requests. Open-sourced the shared memory they use.</p>
             <ul class="tags"><li>Hermes Agent</li><li>Claude</li><li>MCP</li><li>Pipecat</li><li>Python</li><li>TypeScript</li></ul>
           </div>
         </li>
         <li class="job">
-          <div class="when">2022 — 2026</div>
+          <div class="when">2022 to 2026</div>
           <div>
-            <h3>Senior Software Engineer <span>· TimeShareWare</span></h3>
+            <h3>Senior Software Engineer <span>at TimeShareWare</span></h3>
             <p data-i18n="j_tsw">Rebuilt the Room Matrix (30–90s → 1–10s loads), built core booking screens, and was the go-to UI engineer on the modernized design for resort companies like Vidanta and Hyatt.</p>
             <ul class="tags"><li>React</li><li>TypeScript</li><li>Redux</li><li>C# / .NET</li><li>Claude Code</li></ul>
           </div>
         </li>
         <li class="job">
-          <div class="when">2020 — 2022</div>
+          <div class="when">2020 to 2022</div>
           <div>
-            <h3>Engineering Team Lead <span>· Readeo</span></h3>
+            <h3>Engineering Team Lead <span>at Readeo</span></h3>
             <p data-i18n="j_readeo">Hired as lead. Ran a team of 7 engineers plus sprints and planning, and helped launch the Readeo app on the App Store and Google Play, built with React Native.</p>
             <ul class="tags"><li>React Native</li><li>React</li><li>Redux</li><li>Node.js</li><li>Leadership</li></ul>
           </div>
         </li>
         <li class="job">
-          <div class="when">2019 — 2020</div>
+          <div class="when">2019 to 2020</div>
           <div>
-            <h3>Software Engineer <span>· Principal Financial Group</span></h3>
+            <h3>Software Engineer <span>at Principal Financial Group</span></h3>
             <p data-i18n="j_pfg">Built and maintained WordPress themes and managed the sites across several hosting services, helped build the design library used across the whole Fortune 250 company, and shipped updates to principal.com.</p>
             <ul class="tags"><li>WordPress</li><li>PHP</li><li>Hosting</li><li>Design systems</li><li>Drupal</li></ul>
           </div>
         </li>
         <li class="job">
-          <div class="when">2018 — 2019</div>
+          <div class="when">2018 to 2019</div>
           <div>
-            <h3>Software Engineer <span>· RetailMeNot</span></h3>
+            <h3>Software Engineer <span>at RetailMeNot</span></h3>
             <p data-i18n="j_rmn">Helped migrate Rx Saver from Angular to React/Redux and raised test coverage 40%. Rx Saver was later acquired by GoodRx.</p>
             <ul class="tags"><li>React</li><li>Redux</li><li>Jest</li></ul>
           </div>
         </li>
         <li class="job">
-          <div class="when">2016 — 2018</div>
+          <div class="when">2016 to 2018</div>
           <div>
-            <h3>Full-Stack Engineer <span>· LowestMed</span></h3>
+            <h3>Full-Stack Engineer <span>at LowestMed</span></h3>
             <p data-i18n="j_lm">One of the first five employees. Built search-as-you-type drug lookup, and helped build a system that faxed files to pharmacies and doctors, as monthly transactions grew from 7k to 50k+.</p>
             <ul class="tags"><li>Angular</li><li>.NET</li><li>SQL</li></ul>
           </div>
@@ -189,7 +193,7 @@ import '../styles/home.css';
 
     <section id="contact" class="contact">
       <h2 class="label" data-i18n="nav_contact">Contact</h2>
-      <p class="feature-meta"><span data-i18n="open">Open to work · Remote preferred</span></p>
+      <p class="feature-meta"><span data-i18n="open">Open to work, remote preferred</span></p>
       <h2 class="big" data-i18n="ct_title">Let’s build something together</h2>
       <p class="lede" data-i18n="ct_body">I’m looking for product, full-stack, or forward-deployed engineering roles at companies building AI: models, agents, and the tools around them. Senior frontend and engineering lead roles are welcome too. Ideally remote, with a team I can grow with for the long haul. The fastest way to reach me is email or LinkedIn.</p>
       <p class="ct-links">

@@ -190,26 +190,18 @@ layout();
 let saved = 'en'; try { saved = localStorage.getItem('jt-lang') || 'en'; } catch (e) {}
 setLang(saved);
 
-/* ---------- intro: <JT/> first, then it flies into the sidebar ---------- */
-(() => {
-  const root = document.documentElement, intro = document.getElementById('intro');
-  if (!intro || !root.classList.contains('intro-on')) { intro?.remove(); return; }
-  const big = intro.querySelector('.logo'), target = document.getElementById('logo');
-  let started = false;
-  const done = () => { root.classList.remove('intro-on', 'intro-go'); intro.remove(); };
-  const go = () => {
-    if (started) return; started = true;
-    const a = big.getBoundingClientRect(), b = target.getBoundingClientRect();
-    big.style.animation = 'none';
-    root.classList.add('intro-go');
-    if (b.bottom > 0 && b.top < innerHeight && a.width) {
-      big.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})`;
-    } else big.style.opacity = '0';
-    setTimeout(done, 950);
+/* ---------- opening: the page is readable at once; the bar checks in, the stays drop into their rooms, a wave of rooms lights from the mark ---------- */
+(function opening() {
+  const root = document.documentElement, logo = document.getElementById('logo');
+  if (!logo) return;
+  els.forEach((el, i) => el.style.setProperty('--i', i));
+  let off = 0;
+  const play = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.remove('play'); void root.offsetWidth; root.classList.add('play');
+    const r = logo.getBoundingClientRect(); window.__wave?.(r.left + r.width / 2, r.top + r.height / 2);
+    clearTimeout(off); off = setTimeout(() => root.classList.remove('play'), 900);
   };
-  const skip = () => { if (!started) go(); };
-  intro.addEventListener('pointerdown', skip);
-  addEventListener('keydown', skip, { once: true });
-  const fonts = document.fonts ? document.fonts.load('700 1em "JetBrains Mono"') : Promise.resolve();
-  Promise.race([fonts, new Promise(r => setTimeout(r, 900))]).then(() => setTimeout(go, 1000));
+  logo.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); play(); });
+  play();
 })();

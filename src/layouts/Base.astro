@@ -40,10 +40,10 @@ const path = Astro.url.pathname;
     {!home && (
       <header class="site-top">
         <div class="wrap top-inner">
-          <a class="brand" href="/"><span class="mark" aria-hidden="true">&lt;JT<span>/</span>&gt;</span>JT Porter</a>
+          <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg class="mk" viewBox="0 0 256 256" aria-hidden="true"><g transform="translate(4,0)"><rect class="bar" x="60" y="46" width="172" height="40" rx="9"/><rect x="126" y="94" width="40" height="116"/><path d="M60,94 h40 v72 a44,44 0 0 1 -44,44 h-18 v-40 h18 a4,4 0 0 0 4,-4 Z"/></g></svg></span>JT Porter</a>
           <nav aria-label="Primary">
-            <a href="/#now">TimeShareWare</a>
             <a href="/#ai">AI work</a>
+            <a href="/#work">Projects</a>
             <a href="/#experience">Experience</a>
             <a href="/resume" aria-current={path.startsWith('/resume') ? 'page' : undefined}>Resume</a>
           </nav>
@@ -82,7 +82,7 @@ const path = Astro.url.pathname;
   body { margin: 0; }
   img { max-width: 100%; height: auto; }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  .eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.75rem; }
+  .eyebrow { font-size: 0.9375rem; color: var(--muted); margin: 0 0 0.75rem; }
   .muted { color: var(--muted); }
   .todo { background: color-mix(in srgb, var(--accent) 22%, transparent); padding: 0 0.25em; border-radius: 3px; }
   .skip { position: absolute; left: -9999px; z-index: 30; }
@@ -93,9 +93,9 @@ const path = Astro.url.pathname;
   .site-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; }
   .brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 0.7rem; }
-  .brand .mark { font-family: var(--mono); font-size: 0.95rem; letter-spacing: -0.02em; color: var(--fg); }
+  .brand .mark { width: 1.6rem; color: var(--fg); } .brand .mk { display: block; width: 100%; fill: currentColor; } .mk .bar { fill: var(--accent); }
   .brand .mark span { color: var(--accent); }
-  .site-top nav { display: flex; gap: 1.25rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .site-top nav { display: flex; gap: 1.5rem; font-size: 0.9375rem; }
   .site-top nav a { color: var(--muted); }
   .site-top nav a:hover, .site-top nav a[aria-current='page'] { color: var(--fg); }
   .brand, .site-top nav a { white-space: nowrap; }
