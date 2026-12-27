@@ -118,7 +118,7 @@ const ES = {
 const EN = {}; document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] ??= el.innerHTML; });
 let lang = 'en';
 const fine = matchMedia('(pointer: fine)').matches;
-const TITLE = { en: document.title, es: 'JT Porter | Ingeniero de software sénior: React, TypeScript, agentes de IA' };
+const TITLE = { en: document.title, es: 'JT Porter | Ingeniero sénior de software e IA: React, TypeScript, agentes' };
 const T = { en: { moved: (g, r, n) => `Moved ${g} to room ${r}, nights ${n}.`, clash: (g, o) => `Can’t drop ${g} there. It overlaps ${o}.`, out: g => `${g} doesn’t fit in that window.`, hint: fine ? 'Drag any stay, or select one and use the arrow keys.' : 'Drag any stay to another night or room.', label: (g, r, a, b) => `${g}, room ${r}, nights ${a} to ${b}` },
             es: { moved: (g, r, n) => `${g} movido a la habitación ${r}, noches ${n}.`, clash: (g, o) => `No se puede soltar ${g} ahí. Se traslapa con ${o}.`, out: g => `${g} no cabe en ese rango.`, hint: fine ? 'Arrastra una estancia, o selecciona una y usa las flechas.' : 'Arrastra una estancia a otra noche o habitación.', label: (g, r, a, b) => `${g}, habitación ${r}, noches ${a} a ${b}` } };
 function setLang(l) {

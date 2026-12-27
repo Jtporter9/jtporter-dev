@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { title, description = profile.tagline, home = false, ogType = 'website', jsonLd = [], noindex = false } = Astro.props;
-const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Senior software engineer: React, TypeScript, AI agents`;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Senior software and AI engineer: React, TypeScript, agents`;
 const path = Astro.url.pathname;
 const url = new URL(path, Astro.site).href;
 const ogImage = new URL('/og/default.png', Astro.site).href;

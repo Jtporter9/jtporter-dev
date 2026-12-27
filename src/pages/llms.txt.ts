@@ -7,7 +7,7 @@ const line = (w: (typeof work)[number]) => `- [${w.title}](${site}${w.url}): ${w
 export const GET = () =>
   new Response(`# ${profile.name}
 
-> Portfolio and resume of ${profile.name}, a ${profile.role.toLowerCase()} in Utah who is open to remote work. The site is written in the first person; "I" means ${profile.name}.
+> Portfolio and resume of ${profile.name}, a senior software and AI engineer in Utah who is open to remote work. The site is written in the first person; "I" means ${profile.name}.
 
 ${profile.summary}
 

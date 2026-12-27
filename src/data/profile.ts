@@ -2,7 +2,7 @@
 
 export const profile = {
   name: 'JT Porter',
-  role: 'Senior Software Engineer',
+  role: 'Senior Software and AI Engineer',
   location: 'Utah, open to remote',
   email: 'jtporter9@gmail.com',
   github: 'https://github.com/jtporter9',
