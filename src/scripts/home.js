@@ -140,6 +140,7 @@ const ES = {
   tenure: '10 años de experiencia', nav_contact: 'Contacto',
   st1: 'Tiempo de carga de la Room Matrix', st2: 'Reconstrucción', st2v: '~2 meses', st3: 'Escala', st3v: 'Cientos de resorts',
   p_ppl_s: '8 días', p_ppl: 'El lanzamiento de Pixel Peak Labs, mi estudio', p_ppl_d: 'Del plan aprobado al sitio en vivo, para el estudio de software que fundé y dirijo.',
+  p_mb_s: '31 días', p_mb: 'Un sitio nuevo para el fotógrafo Michael Biggins', p_mb_d: 'Del plan de diseño al sitio en vivo, con una apertura de estilo cine, 33 proyectos de fotografía y un editor para que él mismo agregue trabajo nuevo.',
   p_pd: 'PowDex: un pronóstico de nieve para Utah', p_pd_d: 'Menor error en el pronóstico del día siguiente, en pruebas, para la app gratuita de nieve a 15 días que diseñé, construí y mantengo.',
   p_hw_s: 'En línea', p_hw_d: 'Proyecto personal: ayudé a construir el sitio web de un negocio de bienestar.',
   rm_more: 'Leer la historia de la Room Matrix',
