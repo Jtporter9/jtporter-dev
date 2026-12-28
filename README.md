@@ -2,11 +2,11 @@
 
 Personal site, case studies and resume for JT Porter, live at **[jtporter.dev](https://jtporter.dev)**. It's a static site built with [Astro](https://astro.build), with plain CSS and a little vanilla JavaScript.
 
-![Homepage: portrait, intro and section navigation on a grid background](docs/screenshots/home.png)
+![Homepage: portrait, the jt porter name and section menu beside a drag-and-drop booking board](docs/screenshots/home.png)
 
 | Room Matrix demo | Case study |
 |---|---|
-| ![Drag-and-drop booking board with sample data](docs/screenshots/room-matrix.png) | ![PowDex case study page](docs/screenshots/case-study.png) |
+| ![Booking board with sample data, where a stay turns red because it overlaps a maintenance block](docs/screenshots/room-matrix.png) | ![PowDex case study page](docs/screenshots/case-study.png) |
 
 ## What's in it
 
