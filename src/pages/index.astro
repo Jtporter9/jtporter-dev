@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import portrait from '../assets/jt-portrait.png';
+import portrait from '../assets/jt-portrait-crop.png';
 import '../styles/home.css';
 ---
 
@@ -12,7 +12,7 @@ import '../styles/home.css';
 <div class="intro-logo" id="intro-logo" aria-hidden="true"><span class="name-big"><svg class="mk" viewBox="-8.1 -166.2 135.5 202.8" aria-hidden="true"><path d="M7.82 36.57Q4.83 36.57 1.5 36.23Q-1.84 35.88 -5.29 35.19L-8.05 6.67Q2.3 8.05 6.67 4.95Q11.04 1.84 11.04 -8.28V-120.75H44.16V-7.36Q44.16 4.37 41.52 12.77Q38.87 21.16 33.93 26.45Q28.98 31.74 22.43 34.16Q15.87 36.57 7.82 36.57Z"/><path d="M105.8 2.53Q85.79 2.53 75.79 -7.82Q65.78 -18.17 65.78 -39.79V-94.53H52.21V-116.15H54.05Q66.7 -117.53 72.11 -124.31Q77.51 -131.1 78.66 -144.9L78.89 -147.89H98.67V-120.75H127.42V-93.84H98.67V-42.78Q98.67 -34.04 102.93 -30.13Q107.18 -26.22 113.62 -26.22Q117.07 -26.22 120.64 -27.26Q124.2 -28.29 127.42 -30.13V-0.69Q120.75 1.15 115.46 1.84Q110.17 2.53 105.8 2.53Z"/><rect class="bar" x="8.4" y="-166.2" width="38.2" height="38.2" rx="5.3"/></svg><span class="ltrs"><span style="--n:0">p</span><span style="--n:1">o</span><span style="--n:2">r</span><span style="--n:3">t</span><span style="--n:4">e</span><span style="--n:5">r</span></span></span></div>
 <div class="shell">
   <header class="id">
-    <figure class="portrait" id="portrait" tabindex="0" role="group" aria-label="Photo. Drag it or use the arrow keys to move it. Escape puts it back."><Image src={portrait} alt="JT Porter leaning against a cinderblock wall, smiling, in a white tee and jeans" widths={[112, 176, 224, 336]} sizes="(max-width: 900px) 5.5rem, 7rem" loading="eager" fetchpriority="high" draggable="false" /></figure>
+    <figure class="portrait" id="portrait" tabindex="0" role="group" aria-label="Photo. Drag it or use the arrow keys to move it. Escape puts it back."><Image src={portrait} alt="JT Porter leaning against a cinderblock wall, smiling, in a white tee with a dark layer over one shoulder" widths={[104, 152, 208, 240, 304, 360]} sizes="(max-width: 900px) 7.5rem, (max-height: 899px) 6.5rem, 9.5rem" loading="eager" fetchpriority="high" draggable="false" /></figure>
     <p class="drag-hint" id="drag-hint" data-i18n="hint_photo">Drag me. I snap to the grid.</p>
     <h1 class="name"><a id="logo" href="/" aria-label="JT Porter"><svg class="mk" viewBox="-8.1 -166.2 135.5 202.8" aria-hidden="true"><path d="M7.82 36.57Q4.83 36.57 1.5 36.23Q-1.84 35.88 -5.29 35.19L-8.05 6.67Q2.3 8.05 6.67 4.95Q11.04 1.84 11.04 -8.28V-120.75H44.16V-7.36Q44.16 4.37 41.52 12.77Q38.87 21.16 33.93 26.45Q28.98 31.74 22.43 34.16Q15.87 36.57 7.82 36.57Z"/><path d="M105.8 2.53Q85.79 2.53 75.79 -7.82Q65.78 -18.17 65.78 -39.79V-94.53H52.21V-116.15H54.05Q66.7 -117.53 72.11 -124.31Q77.51 -131.1 78.66 -144.9L78.89 -147.89H98.67V-120.75H127.42V-93.84H98.67V-42.78Q98.67 -34.04 102.93 -30.13Q107.18 -26.22 113.62 -26.22Q117.07 -26.22 120.64 -27.26Q124.2 -28.29 127.42 -30.13V-0.69Q120.75 1.15 115.46 1.84Q110.17 2.53 105.8 2.53Z"/><rect class="bar" x="8.4" y="-166.2" width="38.2" height="38.2" rx="5.3"/></svg><span aria-hidden="true">porter</span></a></h1>
     <p class="role" data-i18n="role">Senior Software and AI Engineer</p>
