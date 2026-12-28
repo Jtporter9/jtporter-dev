@@ -56,7 +56,7 @@ Michael’s work is cinematic and full of motion, and he wanted a site that felt
 
 I wrote the build plan, and [my team of AI agents](/work/agent-team/) turned it into code through 71 merged pull requests, with automated tests on every change. I approved what went live.
 
-Moving off Squarespace was part of the job. All 25 old page addresses forward to their new homes, so existing links and search results keep working, and his email setup stayed as it was.
+Moving off Squarespace was part of the job. His old project addresses forward to their new homes, so existing links and search results keep working, and his email setup stayed as it was.
 
 ## The result
 
