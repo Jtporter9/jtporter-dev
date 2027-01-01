@@ -92,7 +92,7 @@ settle(); addEventListener('resize', settle); document.fonts?.ready.then(settle)
 /* ---------- design dial: recolors the site, and the color goes along to Detent ---------- */
 (() => {
   const dial = document.getElementById('dial'), root = document.documentElement; if (!dial) return;
-  const face = dial.querySelector('.dial-face'), knob = dial.querySelector('.knob'), radios = [...dial.querySelectorAll('input')], out = [...document.querySelectorAll('[data-detent], [data-hub]')].map(a => [a, a.href]);
+  const face = dial.querySelector('.dial-face'), knob = dial.querySelector('.knob'), radios = [...dial.querySelectorAll('input')], out = [...document.querySelectorAll('[data-detent]')].map(a => [a, a.href]);
   const deg = r => +r.dataset.deg, turn = d => knob.style.setProperty('--turn', `${d}deg`), near = d => radios.reduce((a, b) => Math.abs(deg(b) - d) < Math.abs(deg(a) - d) ? b : a);
   const links = v => out.forEach(([a, h]) => { a.href = v ? `${h}?palette=${v}` : h; });
   const pick = r => {
@@ -123,7 +123,7 @@ const ES = {
   board_name: 'Tablero de habitaciones con estancias de ejemplo', board_help: 'Enfoca una estancia y usa las flechas del teclado para moverla a otra noche o habitación.',
   t_ppl: 'Fundador e ingeniero de IA', t_tsw: 'Ingeniero de Software Sénior', t_rd: 'Líder del equipo de ingeniería', t_pfg: 'Ingeniero de Software', t_rmn: 'Ingeniero de Software', t_lm: 'Ingeniero full-stack',
   role: 'Ingeniero Sénior de Software e IA',
-  nav_design: 'Diseño', to_design: 'Mis sistemas de diseño', pal_amber: 'Ámbar',
+  nav_design: 'Diseño', pal_amber: 'Ámbar',
   ds_meta: 'Sistemas de diseño, de 2019 a hoy', ds_title: 'Diseño las piezas y luego construyo con ellas',
   ds_lede: 'Ayudé a crear la librería de diseño que usa toda una empresa Fortune 250 y después fui el referente de estilos en una plataforma que opera cientos de resorts. Ahora tengo mi propio sistema, Detent. Un detent es el clic que sientes cuando un dial llega a un tope.',
   dial_hint: 'Gíralo. Esta página toma el color.', dial_p: '73 componentes de React que se sienten igual, todos en vivo en el sitio con su código. Se abre en el color que elijas aquí.', dial_open: 'Abrir Detent', dial_code: 'Ver el código',

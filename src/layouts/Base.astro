@@ -85,7 +85,6 @@ const graph = {
           <nav aria-label="Primary">
             <a href="/#ai">AI work</a>
             <a href="/#work">Projects</a>
-            <a href="/#design">Design</a>
             <a href="/#experience">Experience</a>
             <a href="/resume/" aria-current={path.startsWith('/resume') ? 'page' : undefined}>Resume</a>
             <a href="/#contact">Contact</a>
@@ -102,7 +101,6 @@ const graph = {
             <a href={`mailto:${profile.email}`}>Email</a>
             <a href={profile.github}>GitHub</a>
             <a href={profile.linkedin}>LinkedIn</a>
-            <a href="https://design.jtporter.dev">Design systems</a>
             <a href="/now/">Now</a>
           </p>
         </div>
@@ -147,7 +145,7 @@ const graph = {
   .site-top nav a { color: var(--muted); }
   .site-top nav a:hover, .site-top nav a[aria-current='page'] { color: var(--fg); }
   .brand, .site-top nav a { white-space: nowrap; }
-  @media (max-width: 520px) { .site-top nav a:first-child, .site-top nav a:nth-child(4), .site-top nav a:nth-child(6) { display: none; } }
+  @media (max-width: 520px) { .site-top nav a:first-child, .site-top nav a:nth-child(3), .site-top nav a:nth-child(5) { display: none; } }
 
   .site-footer { border-top: 1px solid var(--line); margin-top: 6rem; padding-block: 2rem; font-size: 0.9rem; color: var(--muted); }
   .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }

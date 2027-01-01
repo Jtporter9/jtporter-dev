@@ -314,10 +314,6 @@ html { scroll-behavior: smooth; }
 .id .role { line-height: 1.35; text-wrap: balance; }
 
 /* Design: the same dial as design.jtporter.dev. Turning it recolors this site and sends a wave through the grid. */
-.to-design { margin: 0.75rem 0 0; }
-.to-design a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.25rem; font-weight: 500; }
-.to-design span { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 4px; }
-.mini-dial { width: 1.35rem; height: 1.35rem; transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); } .mini-dial circle { fill: var(--stay); } .mini-dial path { stroke: var(--stay-ink); stroke-width: 3.5; stroke-linecap: round; } .to-design a:hover .mini-dial { transform: rotate(60deg); }
 .dial-box { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 2rem; align-items: center; padding: 1.25rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.75rem; }
 .dial { min-width: 0; margin: 0; padding: 0; border: 0; } .dial legend { float: left; width: 100%; padding: 0; text-align: center; font-size: 0.875rem; color: var(--muted); }
 .dial-face { clear: both; position: relative; width: 100%; max-width: 19rem; aspect-ratio: 1; margin: 2.5rem auto -2.25rem; } .dial-face svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -327,7 +323,6 @@ html { scroll-behavior: smooth; }
 .dial label span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); } .dial label:hover span { color: var(--fg); } .dial input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .dial input:checked + span { color: var(--accent); font-weight: 600; } .dial input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 4px; }
 .dial-say h3 { font-size: 1.6rem; } .dial-say p:not(.acts) { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; } .dial-say .acts { flex-wrap: wrap; }
 @media (max-width: 1180px) and (min-width: 901px), (max-width: 620px) { .dial-box { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } .dial-face { max-width: 16.5rem; } }
-@media (max-width: 900px) { .to-design { grid-column: 1 / -1; margin-top: 0.5rem; } .to-design a { min-height: 2.75rem; } }
 @media (max-height: 949px) and (min-width: 901px) { .id { padding-block: 2.5rem 1.75rem; } .nav { margin-top: 1.5rem; } }
-@media (max-height: 899px) and (min-width: 901px) { .id { padding-block: 2rem 1.5rem; } .to-design { margin-top: 0.35rem; } .nav { margin-top: 1rem; } }
+@media (max-height: 899px) and (min-width: 901px) { .id { padding-block: 2rem 1.5rem; } .nav { margin-top: 1rem; } }
 @media (max-height: 760px) and (min-width: 901px) { .id { padding-block: 1.5rem 1.25rem; } .portrait { width: 6rem; } }
