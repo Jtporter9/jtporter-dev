@@ -44,14 +44,16 @@ a:hover, a:focus-visible { color: var(--accent); }
 h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
 main, .shell, .site-top, .site-footer { position: relative; z-index: 1; }
 
-/* The dial in the Design section can swap the amber for one of Detent's four palettes, for this visit only. */
+/* The dial in the Design section can swap the amber for one of Detent's palettes, for this visit only. Ochre is left out: it looks like the amber. */
 :root[data-palette="navy"] { --accent: #8ca7ca; --stay: #8ca7ca; --accent-ink: #0e1320; --stay-ink: #0e1320; --cell: 140, 167, 202; }
 :root[data-palette="cobalt"] { --accent: #81a6de; --stay: #81a6de; --accent-ink: #0e1320; --stay-ink: #0e1320; --cell: 129, 166, 222; }
 :root[data-palette="pine"] { --accent: #88af9b; --stay: #88af9b; --accent-ink: #0e1320; --stay-ink: #0e1320; --cell: 136, 175, 155; }
+:root[data-palette="crimson"] { --accent: #e65f5c; --stay: #e65f5c; --accent-ink: #0e1320; --stay-ink: #0e1320; --cell: 230, 95, 92; }
 :root[data-palette="mulberry"] { --accent: #c992a9; --stay: #c992a9; --accent-ink: #0e1320; --stay-ink: #0e1320; --cell: 201, 146, 169; }
 @media (prefers-color-scheme: light) {
   :root[data-palette="navy"]:not([data-theme="dark"]) { --accent: #233e61; --stay: #233e61; --accent-ink: #fffdf9; --stay-ink: #fffdf9; --cell: 35, 62, 97; }
   :root[data-palette="cobalt"]:not([data-theme="dark"]) { --accent: #315d9d; --stay: #315d9d; --accent-ink: #fffdf9; --stay-ink: #fffdf9; --cell: 49, 93, 157; }
   :root[data-palette="pine"]:not([data-theme="dark"]) { --accent: #2a513f; --stay: #2a513f; --accent-ink: #fffdf9; --stay-ink: #fffdf9; --cell: 42, 81, 63; }
+  :root[data-palette="crimson"]:not([data-theme="dark"]) { --accent: #9c2430; --stay: #9c2430; --accent-ink: #fffdf9; --stay-ink: #fffdf9; --cell: 156, 36, 48; }
   :root[data-palette="mulberry"]:not([data-theme="dark"]) { --accent: #6f3852; --stay: #6f3852; --accent-ink: #fffdf9; --stay-ink: #fffdf9; --cell: 111, 56, 82; }
 }
