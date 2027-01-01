@@ -77,5 +77,6 @@ colors();
 size();
 rest(true);
 window.__wave = (x, y) => { if (reduce) return; wave = { x, y, t: performance.now() }; if (!raf) raf = requestAnimationFrame(draw); };
+window.__recolor = () => { colors(); redraw(); };
 window.__redraw = () => { if (!raf) raf = requestAnimationFrame(draw); };
 export const CELL = S;

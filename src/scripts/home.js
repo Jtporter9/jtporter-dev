@@ -89,6 +89,31 @@ document.querySelectorAll('main section').forEach(s => io.observe(s));
 const settle = () => setActive(current, true);
 settle(); addEventListener('resize', settle); document.fonts?.ready.then(settle);
 
+/* ---------- design dial: recolors the site, and the color goes along to Detent ---------- */
+(() => {
+  const dial = document.getElementById('dial'), root = document.documentElement; if (!dial) return;
+  const face = dial.querySelector('.dial-face'), knob = dial.querySelector('.knob'), radios = [...dial.querySelectorAll('input')], out = [...document.querySelectorAll('[data-detent], [data-hub]')].map(a => [a, a.href]);
+  const deg = r => +r.dataset.deg, turn = d => knob.style.setProperty('--turn', `${d}deg`), near = d => radios.reduce((a, b) => Math.abs(deg(b) - d) < Math.abs(deg(a) - d) ? b : a);
+  const links = v => out.forEach(([a, h]) => { a.href = v ? `${h}?palette=${v}` : h; });
+  const pick = r => {
+    r.checked = true; if (r.value) root.dataset.palette = r.value; else delete root.dataset.palette;
+    try { sessionStorage.setItem('palette', r.value); } catch (e) {}
+    links(r.value); window.__recolor?.(); const b = face.getBoundingClientRect(); window.__wave?.(b.left + b.width / 2, b.top + b.height / 2);
+  };
+  const start = radios.find(r => r.value === (root.dataset.palette || '')) || radios[0]; start.checked = true; turn(deg(start)); links(start.value);
+  radios.forEach(r => r.addEventListener('change', () => { pick(r); turn(deg(r)); }));
+  const angle = e => { const b = face.getBoundingClientRect(); return Math.atan2(e.clientX - b.left - b.width / 2, b.top + b.height / 2 - e.clientY) * 180 / Math.PI; };
+  let held = false, base = 0, by = 0, last = 0, moved = false;
+  knob.addEventListener('pointerdown', e => { if (e.button) return; knob.setPointerCapture(e.pointerId); held = true; moved = false; by = 0; last = angle(e); base = deg(radios.find(r => r.checked)); dial.dataset.held = ''; });
+  knob.addEventListener('pointermove', e => {
+    if (!held) return; const a = angle(e); let s = a - last; if (s > 180) s -= 360; if (s < -180) s += 360; last = a; by += s; if (Math.abs(by) > 4) moved = true;
+    const free = Math.max(-132, Math.min(132, base + by)), r = near(free), off = free - deg(r);
+    turn(deg(r) + Math.sign(off) * Math.pow(Math.min(Math.abs(off), 30) / 30, 1.8) * 30); if (!r.checked) pick(r); // pulled toward the nearest stop
+  });
+  const drop = () => { if (!held) return; held = false; delete dial.dataset.held; let r = radios.find(x => x.checked); if (!moved) { r = radios[(radios.indexOf(r) + 1) % radios.length]; pick(r); } turn(deg(r)); };
+  knob.addEventListener('pointerup', drop); knob.addEventListener('pointercancel', () => { moved = true; drop(); });
+})();
+
 /* ---------- i18n ---------- */
 const ES = {
   hero_h: 'Interfaces rápidas.<br> Agentes de IA que entregan.',
@@ -98,6 +123,14 @@ const ES = {
   board_name: 'Tablero de habitaciones con estancias de ejemplo', board_help: 'Enfoca una estancia y usa las flechas del teclado para moverla a otra noche o habitación.',
   t_ppl: 'Fundador e ingeniero de IA', t_tsw: 'Ingeniero de Software Sénior', t_rd: 'Líder del equipo de ingeniería', t_pfg: 'Ingeniero de Software', t_rmn: 'Ingeniero de Software', t_lm: 'Ingeniero full-stack',
   role: 'Ingeniero Sénior de Software e IA',
+  nav_design: 'Diseño', to_design: 'Mis sistemas de diseño', pal_amber: 'Ámbar',
+  ds_meta: 'Sistemas de diseño, de 2019 a hoy', ds_title: 'Diseño las piezas y luego construyo con ellas',
+  ds_lede: 'Ayudé a crear la librería de diseño que usa toda una empresa Fortune 250 y después fui el referente de estilos en una plataforma que opera cientos de resorts. Ahora tengo mi propio sistema, Detent. Un detent es el clic que sientes cuando un dial llega a un tope.',
+  dial_hint: 'Gíralo. Esta página toma el color.', dial_p: '73 componentes de React que se sienten igual, todos en vivo en el sitio con su código. Se abre en el color que elijas aquí.', dial_open: 'Abrir Detent', dial_code: 'Ver el código',
+  ds1: '<strong>Detent.</strong> Cuatro paletas, claras y oscuras, con el contraste revisado en todas. Cada cambio se prueba en los motores de Chrome, Firefox y Safari. <a href="/work/detent/">Lee cómo lo construí</a>.',
+  ds2: '<strong>TimeShareWare.</strong> Ingeniero de referencia para diseño y estilos. Llevé la apariencia modernizada a gran parte de la aplicación y escribí una guía de diseño que enseñó nuestro lenguaje visual a los agentes de IA de todo el equipo.',
+  ds3: '<strong>Principal Financial Group.</strong> Ayudé a crear la librería de diseño que usa toda la empresa.',
+  p_dt: 'Detent, mi propio sistema de diseño', p_dt_d: 'Componentes de React que se sienten igual, probados en tres motores de navegador, gratis y en vivo en design.jtporter.dev.',
   nav_about: 'Sobre mí', nav_ai: 'Trabajo con IA', nav_exp: 'Experiencia',
   nav_now: 'TimeShareWare', nav_work: 'Proyectos',
   hint_photo: 'Arrástrame. Me ajusto a la cuadrícula.',
