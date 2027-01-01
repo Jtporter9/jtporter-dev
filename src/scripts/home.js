@@ -108,7 +108,7 @@ settle(); addEventListener('resize', settle); document.fonts?.ready.then(settle)
   knob.addEventListener('pointermove', e => {
     if (!held) return; const a = angle(e); let s = a - last; if (s > 180) s -= 360; if (s < -180) s += 360; last = a; by += s; if (Math.abs(by) > 4) moved = true;
     const free = Math.max(-132, Math.min(132, base + by)), r = near(free), off = free - deg(r);
-    turn(deg(r) + Math.sign(off) * Math.pow(Math.min(Math.abs(off), 30) / 30, 1.8) * 30); if (!r.checked) pick(r); // pulled toward the nearest stop
+    turn(deg(r) + Math.sign(off) * Math.pow(Math.min(Math.abs(off), 24) / 24, 1.8) * 24); if (!r.checked) pick(r); // pulled toward the nearest stop
   });
   const drop = () => { if (!held) return; held = false; delete dial.dataset.held; let r = radios.find(x => x.checked); if (!moved) { r = radios[(radios.indexOf(r) + 1) % radios.length]; pick(r); } turn(deg(r)); };
   knob.addEventListener('pointerup', drop); knob.addEventListener('pointercancel', () => { moved = true; drop(); });
@@ -127,7 +127,7 @@ const ES = {
   ds_meta: 'Sistemas de diseño, de 2019 a hoy', ds_title: 'Diseño las piezas y luego construyo con ellas',
   ds_lede: 'Ayudé a crear la librería de diseño que usa toda una empresa Fortune 250 y después fui el referente de estilos en una plataforma que opera cientos de resorts. Ahora tengo mi propio sistema, Detent. Un detent es el clic que sientes cuando un dial llega a un tope.',
   dial_hint: 'Gíralo. Esta página toma el color.', dial_p: '73 componentes de React que se sienten igual, todos en vivo en el sitio con su código. Se abre en el color que elijas aquí.', dial_open: 'Abrir Detent', dial_code: 'Ver el código',
-  ds1: '<strong>Detent.</strong> Cuatro paletas, claras y oscuras, con el contraste revisado en todas. Cada cambio se prueba en los motores de Chrome, Firefox y Safari. <a href="/work/detent/">Lee cómo lo construí</a>.',
+  ds1: '<strong>Detent.</strong> Seis paletas, claras y oscuras, con el contraste revisado en todas. Cada cambio se prueba en los motores de Chrome, Firefox y Safari. <a href="/work/detent/">Lee cómo lo construí</a>.',
   ds2: '<strong>TimeShareWare.</strong> Ingeniero de referencia para diseño y estilos. Llevé la apariencia modernizada a gran parte de la aplicación y escribí una guía de diseño que enseñó nuestro lenguaje visual a los agentes de IA de todo el equipo.',
   ds3: '<strong>Principal Financial Group.</strong> Ayudé a crear la librería de diseño que usa toda la empresa.',
   p_dt: 'Detent, mi propio sistema de diseño', p_dt_d: 'Componentes de React que se sienten igual, probados en tres motores de navegador, gratis y en vivo en design.jtporter.dev.',

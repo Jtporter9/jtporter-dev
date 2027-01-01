@@ -24,7 +24,7 @@ Every client site needs the same parts: buttons, menus, forms, charts, a pricing
 
 - **Picked one idea and held to it.** A detent is the click stop in a dial, the point where a control tells you it has moved. So a press squeezes and springs back, and a highlight slides to whatever you picked. Nothing has fake depth.
 - **Threw out my first versions.** The early buttons looked too 3D and the colors were too harsh. I made the controls flat, toned the colors down, and changed the typeface.
-- **Checked the contrast with numbers.** Four palettes, light and dark, and ten accent colors all pass the same limits.
+- **Checked the contrast with numbers.** Six palettes, light and dark, and eleven accent colors all pass the same limits.
 - **Didn't reinvent the hard parts.** Menus, selects and date pickers run on Adobe's React Aria, because keyboard and screen reader support there is hard to get right alone.
 - **Built with Claude.** I set the direction, judged every look, and made the decisions. Claude wrote much of the code and the tests.
 
