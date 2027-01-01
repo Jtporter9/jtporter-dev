@@ -69,6 +69,10 @@ const graph = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // A color picked on the dial, here or on design.jtporter.dev, lasts for this visit
+      (function () { var q = new URLSearchParams(location.search), p = q.get('palette'), ok = /^(navy|cobalt|pine|mulberry)$/; try { if (p !== null) { sessionStorage.setItem('palette', ok.test(p) ? p : ''); q.delete('palette'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } p = sessionStorage.getItem('palette'); } catch (e) {} if (ok.test(p)) document.documentElement.dataset.palette = p; })();
+    </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body>

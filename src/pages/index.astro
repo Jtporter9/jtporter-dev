@@ -23,6 +23,7 @@ import '../styles/home.css';
       <li><a href="#top" data-i18n="nav_top">Try the board</a></li>
       <li><a href="#about" data-i18n="nav_about">About</a></li>
       <li><a href="#ai" data-i18n="nav_ai">AI work</a></li>
+      <li><a href="#design" data-i18n="nav_design">Design</a></li>
       <li><a href="#now" data-i18n="nav_now">TimeShareWare</a></li>
       <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
       <li><a href="#work" data-i18n="nav_work">Projects</a></li>
@@ -47,6 +48,7 @@ import '../styles/home.css';
       <a href="#top" data-i18n="nav_top_s">Board</a>
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#ai" data-i18n="nav_ai">AI work</a>
+      <a href="#design" data-i18n="nav_design">Design</a>
       <a href="#now" data-i18n="nav_now">TimeShareWare</a>
       <a href="#experience" data-i18n="nav_exp">Experience</a>
       <a href="#work" data-i18n="nav_work">Projects</a>
@@ -113,6 +115,38 @@ import '../styles/home.css';
       </ul>
       <p class="building" data-i18n="ai_next"><span class="chip">In progress</span> Wrenchbook, a service-manual assistant that cites the exact page. I built the eval set first: a 44-page test manual generated from 159 facts, with 30 questions tied to them.</p>
       <p class="building" data-i18n="ai_next2"><span class="chip">In progress</span> A local model trained on a local doctor’s published material. The plan pairs retrieval for cited facts with fine-tuning on my 8 GB GPU, using only training data licensed for commercial use, and judges every version against a fixed set of questions. No training has run yet.</p>
+    </section>
+
+    <section id="design" class="feature">
+      <p class="label" data-i18n="nav_design">Design</p>
+      <p class="feature-meta" data-i18n="ds_meta">Design systems, 2019 to present</p>
+      <h2 class="big" data-i18n="ds_title">I design the parts, then build with them</h2>
+      <p class="lede" data-i18n="ds_lede">I helped build the design library used across a Fortune 250 company, then was the go-to engineer for styling on a platform that runs hundreds of resorts. Now I have my own system, Detent. A detent is the click you feel when a dial reaches a stop.</p>
+
+      <div class="dial-box">
+        <fieldset class="dial" id="dial">
+          <legend data-i18n="dial_hint">Turn it. This page takes the color.</legend>
+          <div class="dial-face">
+            <svg viewBox="0 0 400 400" aria-hidden="true"><line class="big" x1="73.6" y1="273.0" x2="56.2" y2="283.0"/><line x1="62.8" y1="249.9" x2="55.3" y2="252.7"/><line x1="56.2" y1="225.4" x2="48.3" y2="226.7"/><line x1="54.0" y1="200.0" x2="46.0" y2="200.0"/><line x1="56.2" y1="174.6" x2="48.3" y2="173.3"/><line x1="62.8" y1="150.1" x2="55.3" y2="147.3"/><line class="big" x1="73.6" y1="127.0" x2="56.2" y2="117.0"/><line x1="88.2" y1="106.2" x2="82.0" y2="101.0"/><line x1="106.2" y1="88.2" x2="101.0" y2="82.0"/><line x1="127.0" y1="73.6" x2="123.0" y2="66.6"/><line x1="150.1" y1="62.8" x2="147.3" y2="55.3"/><line x1="174.6" y1="56.2" x2="173.3" y2="48.3"/><line class="big" x1="200.0" y1="54.0" x2="200.0" y2="34.0"/><line x1="225.4" y1="56.2" x2="226.7" y2="48.3"/><line x1="249.9" y1="62.8" x2="252.7" y2="55.3"/><line x1="273.0" y1="73.6" x2="277.0" y2="66.6"/><line x1="293.8" y1="88.2" x2="299.0" y2="82.0"/><line x1="311.8" y1="106.2" x2="318.0" y2="101.0"/><line class="big" x1="326.4" y1="127.0" x2="343.8" y2="117.0"/><line x1="337.2" y1="150.1" x2="344.7" y2="147.3"/><line x1="343.8" y1="174.6" x2="351.7" y2="173.3"/><line x1="346.0" y1="200.0" x2="354.0" y2="200.0"/><line x1="343.8" y1="225.4" x2="351.7" y2="226.7"/><line x1="337.2" y1="249.9" x2="344.7" y2="252.7"/><line class="big" x1="326.4" y1="273.0" x2="343.8" y2="283.0"/><g class="knob"><circle cx="200" cy="200" r="128"/><path d="M200 88v56"/></g></svg>
+            <label style="--x:9.3%;--y:73.5%" data-at="low"><input type="radio" name="palette" value="" data-deg="-120" checked /><span data-i18n="pal_amber">Amber</span></label>
+            <label style="--x:9.3%;--y:26.5%" data-at="side"><input type="radio" name="palette" value="navy" data-deg="-60" /><span>Navy</span></label>
+            <label style="--x:50.0%;--y:3.0%" data-at="top"><input type="radio" name="palette" value="cobalt" data-deg="0" /><span>Cobalt</span></label>
+            <label style="--x:90.7%;--y:26.5%" data-at="side"><input type="radio" name="palette" value="pine" data-deg="60" /><span>Pine</span></label>
+            <label style="--x:90.7%;--y:73.5%" data-at="low"><input type="radio" name="palette" value="mulberry" data-deg="120" /><span>Mulberry</span></label>
+          </div>
+        </fieldset>
+        <div class="dial-say">
+          <h3>Detent</h3>
+          <p data-i18n="dial_p">73 React components with one feel, every one live on the site with its code. It opens in the color you picked here.</p>
+          <p class="acts"><a class="btn" data-detent href="https://design.jtporter.dev/detent/" data-i18n="dial_open">Open Detent</a><a class="btn ghost" href="https://github.com/Jtporter9/detent-design" data-i18n="dial_code">See the code</a></p>
+        </div>
+      </div>
+
+      <ul class="built">
+        <li><span data-i18n="ds1"><strong>Detent.</strong> Four palettes, light and dark, with contrast checked in every one. Each change is tested in the engines behind Chrome, Firefox and Safari. <a href="/work/detent/">Read how I built it</a>.</span></li>
+        <li><span data-i18n="ds2"><strong>TimeShareWare.</strong> Go-to engineer for design and styling. I rolled out the modernized look across much of the app, and wrote a design playbook that taught the whole team’s AI agents our design language.</span></li>
+        <li><span data-i18n="ds3"><strong>Principal Financial Group.</strong> Helped build the design library used across the whole company.</span></li>
+      </ul>
     </section>
 
     <section id="now" class="feature">
@@ -201,6 +235,7 @@ import '../styles/home.css';
       <ul class="projects">
         <li><a href="/work/room-matrix/"><span class="stat">1–10s</span><h3 data-i18n="p_rm">Rebuilding the Room Matrix</h3><p data-i18n="p_rm_d">Load time after the rebuild, down from 30–90 seconds, for hundreds of resorts.</p></a></li>
         <li><a href="/work/mike-biggins/"><span class="stat" data-i18n="p_mb_s">31 days</span><h3 data-i18n="p_mb">A new site for photographer Michael Biggins</h3><p data-i18n="p_mb_d">From design brief to live, with a film-style opening, 33 photo projects, and an editor so he can add new work himself.</p></a></li>
+        <li><a href="/work/detent/"><span class="stat">73</span><h3 data-i18n="p_dt">Detent, my own design system</h3><p data-i18n="p_dt_d">React components with one feel, tested in three browser engines, free to use and live at design.jtporter.dev.</p></a></li>
         <li><a href="/work/powdex/"><span class="stat">17%</span><h3 data-i18n="p_pd">Building PowDex, a snow forecast for Utah</h3><p data-i18n="p_pd_d">Smaller next-day forecast miss in testing, on the free 15-day snow app I designed, built and run.</p></a></li>
         <li><a href="/work/pixel-peak-labs/"><span class="stat" data-i18n="p_ppl_s">8 days</span><h3 data-i18n="p_ppl">Launching Pixel Peak Labs, my studio</h3><p data-i18n="p_ppl_d">From approved brief to live site, for the software studio I founded and run.</p></a></li>
         <li><a href="/work/lowestmed/"><span class="stat">7k→50k+</span><h3 data-i18n="p_lm">From the first five employees to acquisition</h3><p data-i18n="p_lm_d">Monthly transactions at LowestMed before RetailMeNot bought it.</p></a></li>
